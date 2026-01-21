@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Psalm 23:5 Coffee - Warm Garden Café Palette */
+    --background: 40 33% 96%; /* Warm cream #F6F4EF */
+    --foreground: 0 0% 18%; /* Charcoal #2E2E2E */
+
+    --card: 40 33% 96%;
+    --card-foreground: 0 0% 18%;
+
+    --popover: 40 33% 96%;
+    --popover-foreground: 0 0% 18%;
+
+    --primary: 160 49% 24%; /* Forest green #1F5C4A */
+    --primary-foreground: 40 33% 96%;
+
+    --secondary: 152 28% 72%; /* Sage green #8FBFA8 */
+    --secondary-foreground: 160 49% 24%;
+
+    --muted: 152 28% 85%;
+    --muted-foreground: 0 0% 35%;
+
+    --accent: 38 75% 62%; /* Warm amber #E6A857 */
+    --accent-foreground: 0 0% 18%;
+
+    --wood: 35 40% 63%; /* Light wood #C9A87A */
+    --wood-foreground: 0 0% 18%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 33% 96%;
+
+    --border: 152 20% 80%;
+    --input: 152 20% 80%;
+    --ring: 160 49% 24%;
+
+    --radius: 1rem;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(160 49% 24% / 0.7) 0%, hsl(160 49% 24% / 0.4) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(38 75% 62% / 0.2) 0%, hsl(40 33% 96%) 100%);
+    --gradient-sage: linear-gradient(180deg, hsl(152 28% 72% / 0.3) 0%, hsl(40 33% 96%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(160 49% 24% / 0.08);
+    --shadow-card: 0 8px 30px hsl(160 49% 24% / 0.1);
+    --shadow-glow: 0 0 40px hsl(38 75% 62% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .container-cafe {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-20 lg:py-28;
+  }
+
+  .card-cafe {
+    @apply bg-card rounded-2xl p-6 lg:p-8;
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium 
+           transition-all duration-300 hover:shadow-lg hover:scale-105
+           inline-flex items-center gap-2;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground px-8 py-4 rounded-full font-medium 
+           transition-all duration-300 hover:shadow-lg hover:scale-105
+           inline-flex items-center gap-2;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  .divider-leaf {
+    @apply w-16 h-1 bg-secondary rounded-full mx-auto;
+  }
+
+  .glow-amber {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+
+  .animate-sway {
+    animation: sway 4s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  @keyframes glow {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+}
