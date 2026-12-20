@@ -1,53 +1,41 @@
-# Welcome to your Lovable project
+# Psalm 23:5 Coffee
 
-## Project info
+**Live Site:** https://psalm-23-5-coffee.vercel.app/
 
-**URL**: https://psalm-23-5-coffee.vercel.app/
+Website for **Psalm 23:5 Coffee** — *Coffee. Community. Comfort.*
 
-## How can I edit this code?
+## Tech Stack
 
-**Use your preferred IDE**
+- Vite + React 18 + TypeScript
+- Tailwind CSS 3 + shadcn/ui (Radix UI primitives)
+- Lucide React icons
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Project Structure
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```text
+public/
+  favicon.ico
+  logo.png
+  robots.txt
+src/
+  assets/images/        # Café photography
+  components/
+    layout/             # Navbar, Footer
+    sections/           # Hero, About, Menu, Visit, Community
+    ui/                 # Retained shadcn/ui primitives (badge, sheet, tabs)
+  data/                 # Centralized site metadata & menu data
+  lib/                  # Shared utilities (cn)
+  pages/                # Route pages (Index, NotFound)
+  App.tsx
+  index.css
+  main.tsx
 ```
 
-**Edit a file directly in GitHub**
+## Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```sh
+npm run dev       # Start local development server
+npm run lint      # Run ESLint
+npm run build     # Build production bundle
+npm run preview   # Preview production bundle
+```

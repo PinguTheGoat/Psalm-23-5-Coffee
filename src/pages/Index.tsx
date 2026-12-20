@@ -1,20 +1,22 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Menu from '@/components/Menu';
-import Visit from '@/components/Visit';
-import Community from '@/components/Community';
-import Footer from '@/components/Footer';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import Hero from '@/components/sections/Hero';
+import About from '@/components/sections/About';
+import Menu from '@/components/sections/Menu';
+import Visit from '@/components/sections/Visit';
+import Community from '@/components/sections/Community';
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <Hero />
-      <About />
-      <Menu />
-      <Visit />
-      <Community />
+      <main id="main-content">
+        <Hero />
+        <About />
+        <Menu />
+        <Visit />
+        <Community />
+      </main>
       <Footer />
     </div>
   );
