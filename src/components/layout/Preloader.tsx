@@ -64,7 +64,8 @@ const Preloader: FC<PreloaderProps> = ({ onComplete }) => {
       return;
     }
 
-    // Lock scroll while the pour intro runs
+    // Reset scroll to top and lock while the pour intro runs
+    window.scrollTo(0, 0);
     document.body.style.overflow = 'hidden';
     lenis?.stop();
 

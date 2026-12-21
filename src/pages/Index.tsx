@@ -15,20 +15,35 @@ import { cupPose } from '@/components/three/cupScrollState';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
 const FLIGHT_PEAKS = [0.29, 0.62, 0.95] as const;
+const PRELOADER_SEEN_KEY = 'psalm235_preloader_seen';
+
+function shouldSkipPreloaderInitial(): boolean {
+  if (typeof window === 'undefined') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+  if (window.location.hash && window.location.hash !== '#home') return true;
+  try {
+    return window.sessionStorage.getItem(PRELOADER_SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 const Index = () => {
   const pageRef = useRef<HTMLDivElement>(null);
   const flightProgressBarRef = useRef<HTMLDivElement>(null);
   const lastFlightIndexRef = useRef(0);
+  const hashHandledRef = useRef(false);
   const [activeFlightIndex, setActiveFlightIndex] = useState(0);
   const [cupStageActive, setCupStageActive] = useState(true);
-  const [preloaderDone, setPreloaderDone] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const [preloaderDone, setPreloaderDone] = useState<boolean>(shouldSkipPreloaderInitial);
   const lenis = useLenis();
 
   const handlePreloaderDone = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(PRELOADER_SEEN_KEY, '1');
+    } catch {
+      // Ignore storage access errors in private contexts
+    }
     setPreloaderDone(true);
   }, []);
 
@@ -48,6 +63,11 @@ const Index = () => {
   );
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     let active = true;
     document.fonts?.ready.then(() => {
       if (active) ScrollTrigger.refresh();
@@ -201,8 +221,28 @@ const Index = () => {
         ScrollTrigger.refresh();
       });
     },
-    { dependencies: [preloaderDone], scope: pageRef },
+    { dependencies: [preloaderDone], revertOnUpdate: true, scope: pageRef },
   );
+
+  // Honor direct section hashes (e.g. /#menu, /#visit) once pins are measured
+  useEffect(() => {
+    if (!preloaderDone || hashHandledRef.current) return;
+    const hash = window.location.hash;
+    if (!hash || hash === '#home') {
+      hashHandledRef.current = true;
+      return;
+    }
+
+    hashHandledRef.current = true;
+    const raf = requestAnimationFrame(() => {
+      if (lenis) {
+        lenis.scrollTo(hash, { offset: -80, immediate: true });
+      } else {
+        document.querySelector(hash)?.scrollIntoView();
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [preloaderDone, lenis]);
 
   return (
     <div ref={pageRef} className="min-h-screen bg-background">
