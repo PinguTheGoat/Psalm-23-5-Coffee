@@ -1,22 +1,22 @@
-import { FC } from 'react';
-import { Heart, Users, Coffee } from 'lucide-react';
+import { FC, useRef } from 'react';
 import cafeStorefront from '@/assets/images/cafe-storefront.jpg';
+import { gsap, SplitText, useGSAP } from '@/lib/gsap';
 
 const values = [
   {
-    icon: Coffee,
+    number: '01',
     title: 'Quality Coffee',
     description:
       'Every cup is crafted with care, using ethically sourced beans roasted to perfection.',
   },
   {
-    icon: Users,
+    number: '02',
     title: 'Community',
     description:
       'A gathering place where neighbors become friends and everyone belongs.',
   },
   {
-    icon: Heart,
+    number: '03',
     title: 'Hospitality',
     description:
       'Inspired by the warmth of Psalm 23:5, we serve with love and grace.',
@@ -24,72 +24,123 @@ const values = [
 ];
 
 const About: FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        if (headingRef.current) {
+          SplitText.create(headingRef.current, {
+            type: 'lines',
+            mask: 'lines',
+            autoSplit: true,
+            onSplit(self) {
+              return gsap.from(self.lines, {
+                yPercent: 100,
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: headingRef.current,
+                  start: 'top 82%',
+                  once: true,
+                },
+              });
+            },
+          });
+        }
+
+        gsap.from('.about-reveal', {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.about-content',
+            start: 'top 80%',
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef },
+  );
+
   return (
-    <section id="about" className="section-padding bg-background">
+    <section
+      id="about"
+      ref={sectionRef}
+      className="section-padding bg-background text-foreground"
+    >
       <div className="container-cafe">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="text-secondary-foreground font-medium tracking-widest uppercase text-sm">
-            Our Story
+        {/* Editorial Header */}
+        <div className="flex flex-col gap-4 max-w-3xl mb-14 lg:mb-20">
+          <span className="eyebrow-label text-secondary-foreground">
+            01 / Our Story
           </span>
-          <h2 className="font-heading text-4xl md:text-5xl text-foreground mt-4 mb-6 text-balance">
+          <h2
+            ref={headingRef}
+            className="font-heading text-4xl sm:text-5xl lg:text-6xl text-foreground leading-[1.05] text-balance"
+          >
             A Table Prepared for You
           </h2>
-          <div className="divider-leaf" />
         </div>
 
-        {/* Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Image */}
-          <div className="relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl outline outline-1 -outline-offset-1 outline-black/10">
+        {/* Asymmetric 12-Col Grid: Left 5 cols leave breathing room for the 3D cup on desktop */}
+        <div className="about-content grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+          {/* Left Column: Storefront Photo Anchor */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <div className="about-reveal clay-photo lg:mt-44">
               <img
                 src={cafeStorefront}
-                alt="Psalm 23:5 Coffee storefront with hanging plants and warm lighting"
-                className="w-full h-auto object-cover"
+                alt="Psalm 23:5 Coffee open-air garden storefront with hanging plants and menu easel"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-72 sm:h-80 object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
             </div>
-            {/* Decorative accents */}
-            <div
-              className="absolute -bottom-6 -right-6 size-32 bg-secondary/30 rounded-full -z-10"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute -top-6 -left-6 size-24 bg-accent/20 rounded-full -z-10"
-              aria-hidden="true"
-            />
+            <p className="about-reveal text-xs uppercase tracking-[0.18em] text-muted-foreground pl-2">
+              Calamba Garden Canopy · Open Daily
+            </p>
           </div>
 
-          {/* Text Content */}
-          <div>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-6 text-start text-pretty">
-              At Psalm 23:5 Coffee, we believe in the simple power of gathering together.
-              Inspired by the scripture that speaks of a table prepared with love and abundance,
-              our café is a space where every visitor is welcomed like family.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8 text-start text-pretty">
-              Nestled among trailing plants and warm Edison lights, our garden-style café
-              invites you to slow down, savor your coffee, and connect with others.
-              Whether you’re meeting friends, finding a quiet moment, or discovering our
-              community, there’s always a seat at our table for you.
-            </p>
+          {/* Right Column: Narrative & Sculpted Clay Value Cards */}
+          <div className="lg:col-span-7 flex flex-col gap-8">
+            <div className="about-reveal clay-card p-7 sm:p-9 flex flex-col gap-5">
+              <p className="text-lg sm:text-xl text-foreground/95 leading-relaxed text-start text-pretty">
+                At Psalm 23:5 Coffee, we believe in the quiet power of gathering together.
+                Inspired by the scripture that speaks of a table prepared with love and
+                abundance, our café is a space where every visitor is welcomed like family.
+              </p>
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed text-start text-pretty">
+                Nestled among trailing plants and warm Edison lights, our garden-style café
+                invites you to slow down, savor your coffee, and connect with others.
+                Whether you’re meeting friends, studying late, or finding a quiet moment,
+                there’s always a seat at our table for you.
+              </p>
+            </div>
 
-            {/* Values */}
-            <div className="grid gap-6">
+            {/* Puffy Clay Value Cards */}
+            <div className="grid sm:grid-cols-3 gap-4">
               {values.map((value) => (
-                <div key={value.title} className="flex gap-4 items-start">
-                  <div className="size-12 rounded-xl bg-secondary/50 flex items-center justify-center shrink-0">
-                    <value.icon className="size-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-heading text-lg font-semibold text-foreground mb-1">
-                      {value.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm">
-                      {value.description}
-                    </p>
-                  </div>
+                <div
+                  key={value.number}
+                  className="about-reveal clay-card p-6 flex flex-col gap-3"
+                >
+                  <span className="clay-well inline-flex size-10 items-center justify-center font-heading italic text-base font-bold text-primary">
+                    {value.number}
+                  </span>
+                  <h3 className="font-heading text-xl font-semibold text-foreground">
+                    {value.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {value.description}
+                  </p>
                 </div>
               ))}
             </div>

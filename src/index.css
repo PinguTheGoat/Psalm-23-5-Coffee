@@ -4,44 +4,44 @@
 
 @layer base {
   :root {
-    /* Psalm 23:5 Coffee - Warm Garden Café Palette */
-    --background: 40 33% 96%; /* Warm cream #F6F4EF */
-    --foreground: 0 0% 18%; /* Charcoal #2E2E2E */
+    /* Psalm 23:5 Coffee — Warm Organic Claymorphism Palette */
+    --background: 36 42% 93%; /* Warm Oat Clay #F5EFE4 */
+    --foreground: 24 30% 16%; /* Roasted Cocoa #35261C */
 
-    --card: 40 33% 96%;
-    --card-foreground: 0 0% 18%;
+    --card: 38 48% 96%; /* Puffy Cream Clay #FAF6EE */
+    --card-foreground: 24 30% 16%;
 
-    --popover: 40 33% 96%;
-    --popover-foreground: 0 0% 18%;
+    --popover: 38 48% 96%;
+    --popover-foreground: 24 30% 16%;
 
-    --primary: 160 49% 24%; /* Forest green #1F5C4A */
-    --primary-foreground: 40 33% 96%;
+    --clay-sage: 150 32% 86%; /* Soft Matcha Clay #D1E5DA */
+    --clay-well: 36 30% 88%; /* Recessed Clay Well */
 
-    --secondary: 152 28% 72%; /* Sage green #8FBFA8 */
-    --secondary-foreground: 160 49% 24%;
+    --sanctuary: 156 44% 21%; /* Matte Sculpted Pine Clay #1E4D3B */
+    --sanctuary-elevated: 156 38% 27%; /* Elevated Pine Clay #2B5F4B */
+    --sanctuary-foreground: 40 48% 95%; /* Warm Cream #F8F4EA */
 
-    --muted: 152 28% 85%;
-    --muted-foreground: 0 0% 35%;
+    --primary: 156 46% 24%; /* #215943 */
+    --primary-foreground: 40 48% 95%;
 
-    --accent: 38 75% 62%; /* Warm amber #E6A857 */
-    --accent-foreground: 0 0% 18%;
+    --secondary: 150 32% 84%;
+    --secondary-foreground: 156 46% 22%;
+
+    --muted: 36 28% 87%;
+    --muted-foreground: 25 18% 36%;
+
+    --accent: 36 74% 62%; /* Honey Caramel Clay #E7A955 */
+    --accent-bright: 39 82% 72%; /* Butter Gold #F2C57C */
+    --accent-foreground: 24 38% 13%; /* Deep Espresso #2E1E12 */
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 40 33% 96%;
+    --destructive-foreground: 40 48% 95%;
 
-    --border: 152 20% 80%;
-    --input: 152 20% 80%;
-    --ring: 160 49% 24%;
+    --border: 36 28% 82%;
+    --input: 36 28% 82%;
+    --ring: 36 74% 62%;
 
-    --radius: 1rem;
-
-    /* Custom gradients */
-    --gradient-sage: linear-gradient(180deg, hsl(152 28% 72% / 0.3) 0%, hsl(40 33% 96%) 100%);
-
-    /* Shadows */
-    --shadow-soft: 0 4px 20px hsl(160 49% 24% / 0.08);
-    --shadow-card: 0 8px 30px hsl(160 49% 24% / 0.1);
-    --shadow-glow: 0 0 40px hsl(38 75% 62% / 0.3);
+    --radius: 1.5rem;
   }
 }
 
@@ -51,73 +51,95 @@
   }
 
   html {
-    scroll-padding-top: 5rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background text-foreground font-body antialiased overflow-x-clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
+    @apply font-heading tracking-[-0.02em];
   }
 }
 
 @layer components {
   .container-cafe {
-    @apply max-w-7xl mx-auto px-6 lg:px-8;
+    @apply max-w-7xl mx-auto px-6 lg:px-10;
   }
 
   .section-padding {
-    @apply py-20 lg:py-28;
+    @apply py-24 lg:py-32;
   }
 
-  .card-cafe {
-    @apply bg-card rounded-2xl p-6 lg:p-8;
-    box-shadow: var(--shadow-card);
+  .eyebrow-label {
+    @apply font-body text-xs font-bold uppercase tracking-[0.2em];
+  }
+
+  .clay-card {
+    @apply rounded-[2rem] bg-card border border-white/70;
+    box-shadow:
+      0 14px 26px hsl(28 30% 24% / 0.10),
+      inset 0 4px 8px hsl(0 0% 100% / 0.85),
+      inset 0 -6px 12px hsl(34 28% 74% / 0.45);
+  }
+
+  .clay-card-dark {
+    @apply rounded-[2rem] bg-sanctuary-elevated border border-white/10;
+    box-shadow:
+      0 16px 28px hsl(156 50% 8% / 0.30),
+      inset 0 3px 7px hsl(150 38% 66% / 0.22),
+      inset 0 -6px 12px hsl(156 52% 10% / 0.48);
+  }
+
+  .clay-well {
+    @apply rounded-[1.75rem] bg-clay-well/85 border border-white/40;
+    box-shadow:
+      inset 0 3px 8px hsl(28 28% 32% / 0.12),
+      inset 0 -2px 4px hsl(0 0% 100% / 0.65);
+  }
+
+  .clay-photo {
+    @apply rounded-[2rem] overflow-hidden outline outline-1 -outline-offset-1 outline-black/10;
+    box-shadow:
+      0 18px 32px hsl(28 30% 20% / 0.16),
+      inset 0 3px 8px hsl(0 0% 100% / 0.45);
   }
 
   .btn-primary {
-    @apply bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium
-           transition-[transform,box-shadow,background-color] duration-150 ease-out
-           hover:shadow-lg motion-safe:hover:-translate-y-0.5 active:scale-[0.96]
+    @apply bg-primary text-primary-foreground px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
+           transition-[transform,box-shadow,background-color] duration-200 ease-out
+           hover:bg-primary/95 active:scale-[0.96]
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
            inline-flex items-center justify-center gap-2;
+    box-shadow:
+      0 10px 18px hsl(156 46% 14% / 0.22),
+      inset 0 3px 5px hsl(150 40% 62% / 0.32),
+      inset 0 -4px 6px hsl(156 52% 12% / 0.45);
   }
 
   .btn-accent {
-    @apply bg-accent text-accent-foreground px-8 py-4 rounded-full font-medium
-           transition-[transform,box-shadow,background-color] duration-150 ease-out
-           hover:shadow-lg motion-safe:hover:-translate-y-0.5 active:scale-[0.96]
+    @apply bg-accent text-accent-foreground px-7 py-3.5 rounded-full font-bold text-sm tracking-wide
+           transition-[transform,box-shadow,background-color] duration-200 ease-out
+           hover:bg-accent-bright active:scale-[0.96]
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
            inline-flex items-center justify-center gap-2;
-    box-shadow: var(--shadow-glow);
+    box-shadow:
+      0 12px 22px hsl(34 65% 32% / 0.26),
+      inset 0 3px 6px hsl(44 95% 88% / 0.65),
+      inset 0 -4px 8px hsl(32 68% 40% / 0.42);
   }
 
-  .divider-leaf {
-    @apply w-16 h-1 bg-secondary rounded-full mx-auto;
-  }
-}
-
-@layer utilities {
-  @media (prefers-reduced-motion: no-preference) {
-    .animate-float {
-      animation: float 6s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-10px);
-      }
-    }
+  .btn-ghost-dark {
+    @apply bg-sanctuary-elevated text-sanctuary-foreground border border-white/15
+           px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
+           transition-[transform,background-color,border-color] duration-200 ease-out
+           hover:border-accent-bright/50 active:scale-[0.96]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-sanctuary
+           inline-flex items-center justify-center gap-2;
+    box-shadow:
+      0 10px 18px hsl(156 52% 8% / 0.28),
+      inset 0 3px 5px hsl(150 38% 66% / 0.20),
+      inset 0 -4px 6px hsl(156 52% 10% / 0.42);
   }
 }

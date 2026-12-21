@@ -18,8 +18,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Playfair Display"', 'Georgia', 'serif'],
-        body: ['Poppins', 'system-ui', 'sans-serif'],
+        heading: ['Fraunces', 'Georgia', 'serif'],
+        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -45,7 +45,17 @@ export default {
         },
         accent: {
           DEFAULT: "hsl(var(--accent))",
+          bright: "hsl(var(--accent-bright))",
           foreground: "hsl(var(--accent-foreground))",
+        },
+        sanctuary: {
+          DEFAULT: "hsl(var(--sanctuary))",
+          elevated: "hsl(var(--sanctuary-elevated))",
+          foreground: "hsl(var(--sanctuary-foreground))",
+        },
+        clay: {
+          sage: "hsl(var(--clay-sage))",
+          well: "hsl(var(--clay-well))",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",

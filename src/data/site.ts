@@ -28,17 +28,19 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
+  { name: 'Story', href: '#about' },
+  { name: 'Flight', href: '#flight' },
   { name: 'Menu', href: '#menu' },
+  { name: 'Lounge', href: '#lounge' },
   { name: 'Community', href: '#community' },
 ];
 
 export const FOOTER_LINKS: NavLinkItem[] = [
   { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
+  { name: 'Our Story', href: '#about' },
+  { name: 'Signature Flight', href: '#flight' },
   { name: 'Menu', href: '#menu' },
-  { name: 'Community', href: '#community' },
+  { name: 'The Lounge', href: '#lounge' },
   { name: 'Visit Us', href: '#visit' },
 ];
 
