@@ -67,31 +67,31 @@ const Navbar: FC = () => {
       >
         <div
           className={cn(
-            'relative container-cafe rounded-full transition-[background-color,border-color,box-shadow] duration-300 overflow-hidden',
+            'relative container-cafe rounded-full backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 overflow-hidden',
             isScrolled
-              ? 'clay-card bg-card/95'
-              : 'clay-card-dark bg-sanctuary-elevated/95',
+              ? 'clay-card bg-card/82 border-foreground/[0.09] shadow-[0_12px_36px_-12px_hsl(24_30%_14%/0.16)]'
+              : 'clay-card-dark bg-sanctuary/68 border-accent-bright/[0.18] shadow-[0_14px_40px_-14px_hsl(158_55%_5%/0.55)]',
           )}
         >
           {/* Top Accent Scroll Progress Hairline */}
           <div
             ref={progressRef}
             aria-hidden="true"
-            className="absolute top-0 left-0 right-0 h-[3px] origin-left scale-x-0 bg-accent-bright"
+            className="absolute top-0 left-0 right-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-accent via-accent-bright to-accent"
           />
 
           <div className="flex items-center justify-between h-16 sm:h-[4.25rem]">
             <a
               href="#home"
               onClick={(e) => handleAnchorClick(e, '#home')}
-              className="flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="group flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <img
                 src="/logo.png"
                 alt=""
                 width={38}
                 height={38}
-                className="size-9 rounded-full object-contain ring-2 ring-accent/50"
+                className="size-9 rounded-full object-contain ring-1 ring-accent-bright/50 transition-transform duration-300 group-hover:scale-105"
               />
               <span
                 className={cn(
@@ -111,10 +111,10 @@ const Navbar: FC = () => {
                   href={link.href}
                   onClick={(e) => handleAnchorClick(e, link.href)}
                   className={cn(
-                    'text-sm font-semibold tracking-wide transition-colors rounded-full px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                    'relative text-sm font-medium tracking-[0.02em] transition-colors rounded-full px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     isScrolled
-                      ? 'text-foreground/85 hover:text-primary'
-                      : 'text-sanctuary-foreground/90 hover:text-accent-bright',
+                      ? 'text-foreground/80 hover:text-primary'
+                      : 'text-sanctuary-foreground/85 hover:text-accent-bright',
                   )}
                 >
                   {link.name}
@@ -123,7 +123,7 @@ const Navbar: FC = () => {
               <a
                 href="#visit"
                 onClick={(e) => handleAnchorClick(e, '#visit')}
-                className="btn-accent text-xs uppercase tracking-[0.14em] py-2.5 px-5"
+                className="btn-accent text-[11px] uppercase tracking-[0.16em] py-2.5 px-5"
               >
                 Visit Us
               </a>

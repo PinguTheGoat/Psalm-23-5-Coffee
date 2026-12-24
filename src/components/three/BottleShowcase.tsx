@@ -1,4 +1,5 @@
 import { FC, Suspense, useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import { CanvasErrorBoundary } from './CanvasErrorBoundary';
@@ -28,6 +29,7 @@ const BOTTLES: Array<{
 export const BottleShowcase: FC = () => {
   const [flavor, setFlavor] = useState<BottleFlavor>('spanish');
   const [inView, setInView] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [reduceMotion, setReduceMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,12 +60,13 @@ export const BottleShowcase: FC = () => {
   return (
     <div
       ref={containerRef}
-      className="mt-16 clay-card-dark text-sanctuary-foreground overflow-hidden"
+      className="mt-16 rounded-[2rem] border border-white/12 bg-gradient-to-br from-[#1b4636] via-[#163a2c] to-[#102b21] text-sanctuary-foreground overflow-hidden shadow-[0_24px_48px_hsl(156_52%_6%_/_0.42),inset_0_1px_0_hsl(40_60%_85%_/_0.14)]"
     >
       <div className="grid lg:grid-cols-12 items-center">
         {/* Left Copy & Interactive Selector */}
-        <div className="lg:col-span-7 p-8 sm:p-10 lg:p-14 flex flex-col gap-6">
+        <div className="lg:col-span-7 p-8 sm:p-10 lg:p-14 flex flex-col gap-6 relative z-10">
           <div className="flex items-center gap-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent-bright shadow-[0_0_10px_hsl(39_82%_72%_/_0.8)]" />
             <span className="eyebrow-label text-accent-bright">
               Bottled Cold Series · 3D Preview
             </span>
@@ -103,56 +106,140 @@ export const BottleShowcase: FC = () => {
           </div>
 
           <p className="text-xs text-sanctuary-foreground/65 tracking-wide">
-            Move your pointer across the flask to inspect the bottle label.
+            Drag to rotate 360° · Move pointer to inspect
           </p>
         </div>
 
-        {/* Right 3D Bottle Canvas */}
+        {/* Right 3D Bottle Studio Stage */}
         <div
-          className="lg:col-span-5 relative h-[340px] sm:h-[380px] bg-gradient-to-b from-sanctuary-elevated/70 to-sanctuary"
-          aria-hidden="true"
+          className={cn(
+            'lg:col-span-5 relative h-[350px] sm:h-[400px] lg:h-[430px] select-none touch-none overflow-hidden',
+            'bg-gradient-to-b from-[#173d2f]/90 via-[#123125] to-[#0c2219] lg:border-l lg:border-white/8',
+            isDragging ? 'cursor-grabbing' : 'cursor-grab',
+          )}
+          aria-label="Interactive 3D bottle preview. Drag horizontally to rotate 360 degrees."
         >
+          {/* Flavor-Responsive Warm Golden Studio Glow Behind Bottle */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out"
+            style={{
+              opacity: flavor === 'spanish' ? 1 : 0,
+              background:
+                'radial-gradient(circle at 50% 48%, rgba(242, 197, 124, 0.34) 0%, rgba(231, 169, 85, 0.14) 38%, rgba(12, 34, 25, 0) 72%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out"
+            style={{
+              opacity: flavor === 'choco' ? 1 : 0,
+              background:
+                'radial-gradient(circle at 50% 48%, rgba(212, 152, 92, 0.30) 0%, rgba(132, 74, 38, 0.18) 40%, rgba(12, 34, 25, 0) 74%)',
+            }}
+          />
+
+          {/* Subtle Studio Pedestal Floor Pool */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+            style={{
+              background:
+                'radial-gradient(ellipse 68% 42% at 50% 82%, rgba(5, 16, 11, 0.65) 0%, rgba(5, 16, 11, 0) 75%)',
+            }}
+          />
+
           <CanvasErrorBoundary>
             <Canvas
               frameloop={inView ? 'always' : 'demand'}
-              dpr={[1, 1.5]}
-              camera={{ position: [0, 0.2, 4.3], fov: 36 }}
-              gl={{ alpha: true, antialias: true, powerPreference: 'high-performance', stencil: false }}
+              dpr={[1, 1.75]}
+              camera={{ position: [0, 0.18, 4.3], fov: 36 }}
+              gl={{
+                alpha: true,
+                antialias: true,
+                powerPreference: 'high-performance',
+                stencil: false,
+                toneMapping: THREE.ACESFilmicToneMapping,
+                toneMappingExposure: 1.1,
+              }}
             >
               <Suspense fallback={null}>
-                <hemisphereLight args={['#fff7e8', '#8fb29d', 0.95]} />
-                <directionalLight position={[4, 5, 5]} intensity={1.9} color="#fff4df" />
-                <directionalLight position={[-4, 2, -2]} intensity={0.9} color="#b7d8c6" />
-                <Environment resolution={128} frames={1}>
+                <hemisphereLight args={['#fffaf0', '#241b15', 0.68]} />
+                <directionalLight position={[4.5, 6.2, 5.2]} intensity={2.45} color="#fff3df" />
+                <directionalLight position={[-4.5, 2.8, -3.5]} intensity={1.65} color="#d9efe4" />
+                <pointLight
+                  position={[2.0, -0.8, 3.0]}
+                  intensity={flavor === 'spanish' ? 13 : 11}
+                  distance={9}
+                  decay={2}
+                  color={flavor === 'spanish' ? '#ffd28e' : '#e8a86b'}
+                />
+                <Environment resolution={256} frames={1}>
+                  {/* Key Vertical Studio Softbox for PET & Aluminum Cap */}
                   <Lightformer
                     form="rect"
-                    intensity={2.2}
-                    color="#ffe8c4"
-                    position={[3, 2, 4]}
-                    scale={[5, 4, 1]}
+                    intensity={4.8}
+                    color="#fff7e8"
+                    position={[4.2, 1.4, 2.6]}
+                    scale={[1.05, 7.0, 1]}
                     target={[0, 0, 0]}
                   />
+                  {/* Cool Rim Strip for Crisp Glass Edge Definition */}
                   <Lightformer
                     form="rect"
-                    intensity={1.3}
-                    color="#cfe4d8"
-                    position={[-4, 1, 2]}
-                    scale={[4, 4, 1]}
+                    intensity={3.4}
+                    color="#edf6ff"
+                    position={[-4.4, 1.2, 2.2]}
+                    scale={[0.9, 6.6, 1]}
+                    target={[0, 0, 0]}
+                  />
+                  {/* Overhead Softbox for Beveled Silver Cap Specular */}
+                  <Lightformer
+                    form="rect"
+                    intensity={3.1}
+                    color="#fffdf8"
+                    position={[0, 5.8, 1.2]}
+                    scale={[5.2, 3.6, 1]}
+                    target={[0, 0, 0]}
+                  />
+                  {/* Warm Roastery Bounce Fill */}
+                  <Lightformer
+                    form="rect"
+                    intensity={1.7}
+                    color="#ffdda8"
+                    position={[2.4, -1.6, 3.4]}
+                    scale={[2.6, 1.8, 1]}
                     target={[0, 0, 0]}
                   />
                 </Environment>
-                <PsalmLatteBottle flavor={flavor} reduceMotion={reduceMotion} />
+                <PsalmLatteBottle
+                  flavor={flavor}
+                  reduceMotion={reduceMotion}
+                  onDragChange={setIsDragging}
+                />
                 <ContactShadows
-                  position={[0, -1.1, 0]}
-                  opacity={0.5}
-                  scale={3.8}
-                  blur={2}
-                  far={3}
+                  position={[0, -1.04, 0]}
+                  opacity={0.62}
+                  scale={3.3}
+                  blur={1.75}
+                  far={2.6}
+                  color="#06140e"
                   frames={1}
                 />
               </Suspense>
             </Canvas>
           </CanvasErrorBoundary>
+
+          {/* Subtle Interactive Micro-Hint Pill */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3.5 inset-x-0 flex justify-center"
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0b1f17]/75 px-3 py-1 text-[11px] font-medium tracking-wide text-sanctuary-foreground/75 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-bright/85" />
+              Drag to rotate 360° · Move pointer to inspect
+            </span>
+          </div>
         </div>
       </div>
     </div>

@@ -41,19 +41,35 @@ const Community: FC = () => {
     <section
       id="community"
       ref={sectionRef}
-      className="section-padding bg-background text-foreground"
+      className="relative section-padding bg-background text-foreground overflow-hidden"
     >
-      <div className="container-cafe">
+      <div
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_40%,hsl(38_66%_58%_/_0.09),transparent_55%)]"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 container-cafe">
         <div className="max-w-4xl mx-auto text-center">
-          <span className="eyebrow-label text-secondary-foreground">
-            05 / Sanctuary
-          </span>
+          <div className="inline-flex items-center gap-3">
+            <span className="h-px w-8 bg-accent/70" aria-hidden="true" />
+            <span className="eyebrow-label text-secondary-foreground">
+              05 / Sanctuary
+            </span>
+            <span className="h-px w-8 bg-accent/70" aria-hidden="true" />
+          </div>
           <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-foreground mt-3 mb-12 text-balance">
             A Place of Rest
           </h2>
 
-          {/* Sculpted Clay Scripture Panel */}
-          <div className="clay-card py-12 sm:py-16 px-6 sm:px-12 mb-12">
+          {/* Architectural Scripture Panel */}
+          <div className="clay-card relative overflow-hidden py-12 sm:py-16 px-6 sm:px-14 mb-12">
+            <div className="hairline-gold absolute top-0 inset-x-0" aria-hidden="true" />
+            <div className="hairline-gold absolute bottom-0 inset-x-0" aria-hidden="true" />
+            <span
+              className="pointer-events-none select-none font-heading text-7xl sm:text-8xl leading-none text-accent/25 block -mb-6"
+              aria-hidden="true"
+            >
+              “
+            </span>
             <blockquote
               ref={quoteRef}
               className="font-heading text-3xl sm:text-4xl lg:text-5xl text-foreground italic leading-[1.25] mb-6 text-balance"

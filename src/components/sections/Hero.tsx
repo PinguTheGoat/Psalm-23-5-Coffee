@@ -1,9 +1,10 @@
-import { FC, MouseEvent, useRef } from 'react';
+import { FC, MouseEvent, useMemo, useRef } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 import heroCafe from '@/assets/images/hero-cafe.jpg';
 import { HeroCupMobile } from '@/components/three/ScrollCupStage';
 import { SITE } from '@/data/site';
+import { getCafeOpenStatus } from '@/lib/hours';
 import { gsap, SplitText, useGSAP } from '@/lib/gsap';
 
 const Hero: FC = () => {
@@ -13,6 +14,7 @@ const Hero: FC = () => {
   const primaryCtaRef = useRef<HTMLAnchorElement>(null);
   const secondaryCtaRef = useRef<HTMLAnchorElement>(null);
   const lenis = useLenis();
+  const openStatus = useMemo(() => getCafeOpenStatus(), []);
 
   useGSAP(
     () => {
@@ -121,19 +123,46 @@ const Hero: FC = () => {
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-sanctuary/95 via-sanctuary/80 to-sanctuary/45"
+        className="absolute inset-0 bg-gradient-to-r from-sanctuary/95 via-sanctuary/82 to-sanctuary/45"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-sanctuary via-transparent to-sanctuary/60"
+        className="absolute inset-0 bg-gradient-to-t from-sanctuary via-transparent to-sanctuary/65"
         aria-hidden="true"
       />
+      {/* Warm Edison-Light Radial Glows */}
+      <div
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_76%_42%,hsl(39_82%_72%_/_0.18),transparent_48%),radial-gradient(circle_at_18%_24%,hsl(38_66%_58%_/_0.11),transparent_44%)]"
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 pointer-events-none editorial-grain" aria-hidden="true" />
 
       {/* Content */}
       <div className="relative z-10 container-cafe pt-28 pb-20 lg:py-28 w-full">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           {/* Left Editorial Column (7 cols — leaves open stage on right for 3D cup on desktop) */}
           <div className="lg:col-span-7 max-w-2xl">
+            {/* Live Open / Small-Batch Roast Pill */}
+            <div className="hero-stagger inline-flex items-center gap-2.5 rounded-full bg-sanctuary-elevated/70 backdrop-blur-md border border-accent-bright/25 px-4 py-1.5 mb-7 shadow-[inset_0_1px_0_hsl(41_78%_72%/0.18)]">
+              <span className="relative flex size-2" aria-hidden="true">
+                {openStatus.isOpen && (
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
+                )}
+                <span
+                  className={`relative inline-flex rounded-full size-2 ${
+                    openStatus.isOpen ? 'bg-emerald-400' : 'bg-accent-bright'
+                  }`}
+                />
+              </span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sanctuary-foreground/90">
+                {openStatus.label}
+              </span>
+              <span className="h-3 w-px bg-accent-bright/30 hidden sm:inline-block" aria-hidden="true" />
+              <span className="text-[11px] uppercase tracking-[0.18em] text-accent-bright/90 hidden sm:inline-block">
+                Small-Batch Roast
+              </span>
+            </div>
+
             {/* Main Editorial Headline */}
             <h1
               ref={titleRef}
@@ -144,6 +173,8 @@ const Hero: FC = () => {
                 Overflows
               </span>
             </h1>
+
+            <div className="hero-stagger h-px w-24 bg-gradient-to-r from-accent-bright/70 to-transparent mb-5" aria-hidden="true" />
 
             {/* Scripture + Tagline */}
             <p className="hero-stagger font-heading text-xl sm:text-2xl text-sanctuary-foreground/90 italic mb-3">

@@ -4,44 +4,44 @@
 
 @layer base {
   :root {
-    /* Psalm 23:5 Coffee — Warm Organic Claymorphism Palette */
-    --background: 36 42% 93%; /* Warm Oat Clay #F5EFE4 */
-    --foreground: 24 30% 16%; /* Roasted Cocoa #35261C */
+    /* Psalm 23:5 Coffee — Luxury Editorial Sanctuary Palette */
+    --background: 38 36% 94%; /* Warm Alabaster Cream #F6F2EA */
+    --foreground: 24 30% 14%; /* Deep Roasted Espresso #2E2017 */
 
-    --card: 38 48% 96%; /* Puffy Cream Clay #FAF6EE */
-    --card-foreground: 24 30% 16%;
+    --card: 40 42% 97%; /* Luminous Alabaster #FAF7F1 */
+    --card-foreground: 24 30% 14%;
 
-    --popover: 38 48% 96%;
-    --popover-foreground: 24 30% 16%;
+    --popover: 40 42% 97%;
+    --popover-foreground: 24 30% 14%;
 
-    --clay-sage: 150 32% 86%; /* Soft Matcha Clay #D1E5DA */
-    --clay-well: 36 30% 88%; /* Recessed Clay Well */
+    --clay-sage: 152 24% 89%; /* Soft Botanical Mist #DAE7E0 */
+    --clay-well: 36 26% 89%; /* Warm Limestone Well #EAE3D7 */
 
-    --sanctuary: 156 44% 21%; /* Matte Sculpted Pine Clay #1E4D3B */
-    --sanctuary-elevated: 156 38% 27%; /* Elevated Pine Clay #2B5F4B */
-    --sanctuary-foreground: 40 48% 95%; /* Warm Cream #F8F4EA */
+    --sanctuary: 158 46% 16%; /* Deep Botanical Pine #163C2E */
+    --sanctuary-elevated: 158 38% 21%; /* Architectural Pine #214A3B */
+    --sanctuary-foreground: 40 44% 95%; /* Warm Ivory #F8F4EC */
 
-    --primary: 156 46% 24%; /* #215943 */
-    --primary-foreground: 40 48% 95%;
+    --primary: 158 46% 20%; /* Botanical Pine #1B4A38 */
+    --primary-foreground: 40 44% 95%;
 
-    --secondary: 150 32% 84%;
-    --secondary-foreground: 156 46% 22%;
+    --secondary: 152 24% 86%;
+    --secondary-foreground: 158 44% 20%;
 
-    --muted: 36 28% 87%;
-    --muted-foreground: 25 18% 36%;
+    --muted: 36 24% 88%;
+    --muted-foreground: 25 16% 37%;
 
-    --accent: 36 74% 62%; /* Honey Caramel Clay #E7A955 */
-    --accent-bright: 39 82% 72%; /* Butter Gold #F2C57C */
-    --accent-foreground: 24 38% 13%; /* Deep Espresso #2E1E12 */
+    --accent: 38 66% 58%; /* Burnished Champagne Gold #D9A44E */
+    --accent-bright: 41 78% 72%; /* Warm Edison Gold #F0CB80 */
+    --accent-foreground: 24 38% 12%; /* Deep Espresso #2B1C12 */
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 40 48% 95%;
+    --destructive-foreground: 40 44% 95%;
 
-    --border: 36 28% 82%;
-    --input: 36 28% 82%;
-    --ring: 36 74% 62%;
+    --border: 36 24% 82%;
+    --input: 36 24% 82%;
+    --ring: 38 66% 58%;
 
-    --radius: 1.5rem;
+    --radius: 1.25rem;
   }
 }
 
@@ -56,6 +56,8 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased overflow-x-clip;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(38 52% 88% / 0.45), transparent 70%);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -73,73 +75,134 @@
   }
 
   .eyebrow-label {
-    @apply font-body text-xs font-bold uppercase tracking-[0.2em];
+    @apply font-body text-[11px] font-semibold uppercase tracking-[0.24em];
   }
 
+  .hairline-gold {
+    @apply h-px w-full;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(38 66% 58% / 0.45) 50%,
+      transparent 100%
+    );
+  }
+
+  .editorial-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  }
+
+  /* Refined Architectural Surfaces */
   .clay-card {
-    @apply rounded-[2rem] bg-card border border-white/70;
+    @apply rounded-[1.5rem] bg-card/90 backdrop-blur-md border border-foreground/[0.08];
     box-shadow:
-      0 14px 26px hsl(28 30% 24% / 0.10),
-      inset 0 4px 8px hsl(0 0% 100% / 0.85),
-      inset 0 -6px 12px hsl(34 28% 74% / 0.45);
+      0 1px 2px hsl(24 30% 14% / 0.04),
+      0 10px 24px -8px hsl(24 28% 18% / 0.08),
+      0 24px 48px -18px hsl(24 28% 18% / 0.07),
+      inset 0 1px 0 hsl(0 0% 100% / 0.85);
   }
 
   .clay-card-dark {
-    @apply rounded-[2rem] bg-sanctuary-elevated border border-white/10;
+    @apply rounded-[1.5rem] bg-sanctuary-elevated/70 backdrop-blur-md border border-accent-bright/[0.16];
     box-shadow:
-      0 16px 28px hsl(156 50% 8% / 0.30),
-      inset 0 3px 7px hsl(150 38% 66% / 0.22),
-      inset 0 -6px 12px hsl(156 52% 10% / 0.48);
+      0 1px 2px hsl(158 55% 6% / 0.25),
+      0 14px 32px -10px hsl(158 55% 6% / 0.42),
+      0 28px 56px -20px hsl(158 55% 5% / 0.38),
+      inset 0 1px 0 hsl(41 78% 72% / 0.14);
   }
 
   .clay-well {
-    @apply rounded-[1.75rem] bg-clay-well/85 border border-white/40;
+    @apply rounded-2xl bg-clay-well/75 backdrop-blur-sm border border-foreground/[0.09];
     box-shadow:
-      inset 0 3px 8px hsl(28 28% 32% / 0.12),
-      inset 0 -2px 4px hsl(0 0% 100% / 0.65);
+      inset 0 1px 2px hsl(24 28% 20% / 0.08),
+      0 1px 0 hsl(0 0% 100% / 0.7);
   }
 
   .clay-photo {
-    @apply rounded-[2rem] overflow-hidden outline outline-1 -outline-offset-1 outline-black/10;
+    @apply rounded-[1.5rem] overflow-hidden border border-foreground/[0.10] ring-1 ring-inset ring-white/20;
     box-shadow:
-      0 18px 32px hsl(28 30% 20% / 0.16),
-      inset 0 3px 8px hsl(0 0% 100% / 0.45);
+      0 2px 6px hsl(24 30% 14% / 0.06),
+      0 20px 44px -14px hsl(24 30% 14% / 0.22);
+  }
+
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-300 ease-out
+           hover:-translate-y-1 hover:border-accent/40;
+  }
+
+  .card-hover:hover {
+    box-shadow:
+      0 2px 4px hsl(24 30% 14% / 0.05),
+      0 16px 34px -10px hsl(24 28% 18% / 0.12),
+      0 30px 60px -20px hsl(38 50% 30% / 0.10),
+      inset 0 1px 0 hsl(0 0% 100% / 0.92);
+  }
+
+  .card-hover-dark {
+    @apply transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out
+           hover:-translate-y-1 hover:border-accent-bright/40 hover:bg-sanctuary-elevated/85;
   }
 
   .btn-primary {
-    @apply bg-primary text-primary-foreground px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
-           transition-[transform,box-shadow,background-color] duration-200 ease-out
-           hover:bg-primary/95 active:scale-[0.96]
+    @apply relative overflow-hidden bg-primary text-primary-foreground border border-white/15
+           px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
+           transition-[transform,box-shadow,background-color,border-color] duration-300 ease-out
+           hover:-translate-y-0.5 hover:bg-primary/95 hover:border-accent-bright/35 active:translate-y-0 active:scale-[0.98]
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
            inline-flex items-center justify-center gap-2;
     box-shadow:
-      0 10px 18px hsl(156 46% 14% / 0.22),
-      inset 0 3px 5px hsl(150 40% 62% / 0.32),
-      inset 0 -4px 6px hsl(156 52% 12% / 0.45);
+      0 1px 2px hsl(158 50% 8% / 0.2),
+      0 10px 24px -6px hsl(158 46% 12% / 0.34),
+      inset 0 1px 0 hsl(150 40% 72% / 0.24);
   }
 
   .btn-accent {
-    @apply bg-accent text-accent-foreground px-7 py-3.5 rounded-full font-bold text-sm tracking-wide
-           transition-[transform,box-shadow,background-color] duration-200 ease-out
-           hover:bg-accent-bright active:scale-[0.96]
+    @apply relative overflow-hidden bg-accent text-accent-foreground border border-accent-bright/50
+           px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
+           transition-[transform,box-shadow,background-color,border-color] duration-300 ease-out
+           hover:-translate-y-0.5 hover:bg-accent-bright active:translate-y-0 active:scale-[0.98]
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
            inline-flex items-center justify-center gap-2;
     box-shadow:
-      0 12px 22px hsl(34 65% 32% / 0.26),
-      inset 0 3px 6px hsl(44 95% 88% / 0.65),
-      inset 0 -4px 8px hsl(32 68% 40% / 0.42);
+      0 1px 2px hsl(34 65% 24% / 0.18),
+      0 12px 28px -6px hsl(36 68% 36% / 0.36),
+      inset 0 1px 0 hsl(44 95% 90% / 0.65);
   }
 
   .btn-ghost-dark {
-    @apply bg-sanctuary-elevated text-sanctuary-foreground border border-white/15
+    @apply relative overflow-hidden bg-sanctuary-elevated/60 backdrop-blur-md text-sanctuary-foreground
+           border border-accent-bright/25
            px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
-           transition-[transform,background-color,border-color] duration-200 ease-out
-           hover:border-accent-bright/50 active:scale-[0.96]
+           transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out
+           hover:-translate-y-0.5 hover:bg-sanctuary-elevated/85 hover:border-accent-bright/55 active:translate-y-0 active:scale-[0.98]
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-sanctuary
            inline-flex items-center justify-center gap-2;
     box-shadow:
-      0 10px 18px hsl(156 52% 8% / 0.28),
-      inset 0 3px 5px hsl(150 38% 66% / 0.20),
-      inset 0 -4px 6px hsl(156 52% 10% / 0.42);
+      0 1px 2px hsl(158 55% 6% / 0.2),
+      0 10px 24px -8px hsl(158 55% 6% / 0.38),
+      inset 0 1px 0 hsl(41 78% 72% / 0.14);
+  }
+
+  .btn-primary::after,
+  .btn-accent::after,
+  .btn-ghost-dark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 25%,
+      hsl(44 95% 92% / 0.24) 50%,
+      transparent 75%
+    );
+    transform: translateX(-110%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover::after,
+  .btn-accent:hover::after,
+  .btn-ghost-dark:hover::after {
+    transform: translateX(110%);
   }
 }

@@ -14,7 +14,7 @@ import { ScrollCupStage } from '@/components/three/ScrollCupStage';
 import { cupPose } from '@/components/three/cupScrollState';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
-const FLIGHT_PEAKS = [0.29, 0.62, 0.95] as const;
+const FLIGHT_PEAKS = [0.25, 0.58, 0.90] as const;
 const PRELOADER_SEEN_KEY = 'psalm235_preloader_seen';
 
 function shouldSkipPreloaderInitial(): boolean {
@@ -49,14 +49,30 @@ const Index = () => {
 
   const handleSelectFlightDrink = useCallback(
     (index: number) => {
+      const clampedIndex = Math.max(0, Math.min(FLIGHT_PEAKS.length - 1, index));
       const st = ScrollTrigger.getById('flight-master');
-      if (!st) return;
-      const targetProgress = FLIGHT_PEAKS[index] ?? 0.29;
-      const targetY = st.start + (st.end - st.start) * targetProgress;
+      if (!st) {
+        lastFlightIndexRef.current = clampedIndex;
+        setActiveFlightIndex(clampedIndex);
+        return;
+      }
+      setCupStageActive(true);
+      const targetProgress = FLIGHT_PEAKS[clampedIndex];
+      const targetY = Math.round(st.start + (st.end - st.start) * targetProgress);
       if (lenis) {
-        lenis.scrollTo(targetY, { duration: 1.1 });
+        lenis.scrollTo(targetY, {
+          duration: 1.05,
+          force: true,
+          onComplete: () => {
+            ScrollTrigger.update();
+            lastFlightIndexRef.current = clampedIndex;
+            setActiveFlightIndex(clampedIndex);
+          },
+        });
       } else {
         window.scrollTo({ top: targetY, behavior: 'smooth' });
+        lastFlightIndexRef.current = clampedIndex;
+        setActiveFlightIndex(clampedIndex);
       }
     },
     [lenis],

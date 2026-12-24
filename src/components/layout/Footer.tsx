@@ -19,7 +19,14 @@ const Footer: FC = () => {
   };
 
   return (
-    <footer className="relative bg-sanctuary text-sanctuary-foreground rounded-t-[2.5rem]">
+    <footer className="relative bg-sanctuary text-sanctuary-foreground rounded-t-[2rem] border-t border-accent-bright/20 overflow-hidden">
+      <div
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_0%,hsl(39_82%_72%_/_0.12),transparent_52%)]"
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 pointer-events-none editorial-grain" aria-hidden="true" />
+      <div className="hairline-gold absolute top-0 inset-x-0" aria-hidden="true" />
+
       <div className="relative z-10 container-cafe py-20">
         <div className="grid md:grid-cols-12 gap-12 items-start">
           {/* Brand */}
@@ -30,7 +37,7 @@ const Footer: FC = () => {
                 alt=""
                 width={44}
                 height={44}
-                className="size-11 rounded-full bg-sanctuary-elevated p-1 object-contain ring-1 ring-accent/40"
+                className="size-11 rounded-full bg-sanctuary-elevated p-1 object-contain ring-1 ring-accent-bright/45"
               />
               <span className="font-heading text-3xl font-semibold tracking-tight">
                 {SITE.name}
@@ -57,7 +64,7 @@ const Footer: FC = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleAnchorClick(e, link.href)}
-                  className="text-sanctuary-foreground/80 hover:text-sanctuary-foreground transition-colors w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-sanctuary"
+                  className="text-sanctuary-foreground/80 hover:text-accent-bright transition-colors w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-sanctuary"
                 >
                   {link.name}
                 </a>
@@ -98,7 +105,7 @@ const Footer: FC = () => {
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-sanctuary-foreground/15 mt-14 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="border-t border-accent-bright/15 mt-14 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sanctuary-foreground/80 text-sm">
             © {currentYear} {SITE.name}. All rights reserved.
           </p>

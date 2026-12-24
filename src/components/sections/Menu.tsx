@@ -25,18 +25,18 @@ const IntensityDots: FC<{ level: number }> = ({ level }) => (
 const MenuCategoryCard: FC<{ category: MenuCategory }> = ({ category }) => (
   <article
     data-flip-id={`cat-${category.id}`}
-    className="menu-flip-card clay-card overflow-hidden flex flex-col"
+    className="menu-flip-card group clay-card card-hover overflow-hidden flex flex-col"
   >
     {/* Category Header Image */}
-    <div className="relative h-48 overflow-hidden outline outline-1 -outline-offset-1 outline-black/10">
+    <div className="relative h-48 overflow-hidden border-b border-foreground/[0.08]">
       <img
         src={category.image}
         alt={category.imageAlt}
         loading="lazy"
         decoding="async"
-        className="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-105"
+        className="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-sanctuary/90 via-sanctuary/30 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-sanctuary/92 via-sanctuary/35 to-transparent" />
       <div className="absolute bottom-4 left-6 right-6">
         <p className="eyebrow-label text-accent-bright mb-1">{category.subtitle}</p>
         <h3 className="font-heading text-3xl text-sanctuary-foreground">
@@ -46,7 +46,7 @@ const MenuCategoryCard: FC<{ category: MenuCategory }> = ({ category }) => (
     </div>
 
     {/* Menu Items Ledger */}
-    <div className="p-6 lg:p-7 flex flex-col divide-y divide-border/70 flex-1">
+    <div className="p-6 lg:p-7 flex flex-col divide-y divide-foreground/[0.08] flex-1">
       {category.items.map((item) => (
         <div
           key={item.name}
@@ -56,7 +56,10 @@ const MenuCategoryCard: FC<{ category: MenuCategory }> = ({ category }) => (
             <div className="flex flex-wrap items-center gap-2">
               <h4 className="font-medium text-foreground">{item.name}</h4>
               {item.badge && (
-                <Badge variant="secondary" className="font-medium">
+                <Badge
+                  variant="secondary"
+                  className="font-medium border border-primary/15 bg-secondary/75 text-secondary-foreground"
+                >
                   {item.badge}
                 </Badge>
               )}
@@ -120,15 +123,22 @@ const Menu: FC = () => {
   return (
     <section
       id="menu"
-      className="section-padding bg-clay-sage/55 text-foreground"
+      className="relative section-padding bg-gradient-to-b from-clay-sage/50 via-clay-sage/35 to-background text-foreground overflow-hidden"
     >
-      <div className="container-cafe">
+      <div
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_18%_12%,hsl(38_66%_58%_/_0.08),transparent_44%)]"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 container-cafe">
         {/* Editorial Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="flex flex-col gap-3 max-w-2xl">
-            <span className="eyebrow-label text-secondary-foreground">
-              03 / The Menu
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-accent/70" aria-hidden="true" />
+              <span className="eyebrow-label text-secondary-foreground">
+                03 / The Menu
+              </span>
+            </div>
             <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-foreground leading-[1.05] text-balance">
               Crafted for Quiet Moments
             </h2>
@@ -149,10 +159,10 @@ const Menu: FC = () => {
               onClick={() => handleSelectCategory('all')}
               aria-pressed={selectedCategory === 'all'}
               className={cn(
-                'rounded-full px-5 py-2.5 text-sm font-semibold transition-[transform,background-color,color,box-shadow] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'rounded-full px-5 py-2.5 text-sm font-semibold transition-[transform,background-color,color,box-shadow,border-color] duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 selectedCategory === 'all'
                   ? 'btn-primary py-2.5 px-5'
-                  : 'clay-card rounded-full py-2.5 px-5 text-foreground/85 hover:text-primary',
+                  : 'clay-card rounded-full py-2.5 px-5 text-foreground/80 hover:text-primary hover:border-accent/40',
               )}
             >
               All
@@ -164,10 +174,10 @@ const Menu: FC = () => {
                 onClick={() => handleSelectCategory(category.id)}
                 aria-pressed={selectedCategory === category.id}
                 className={cn(
-                  'rounded-full px-5 py-2.5 text-sm font-semibold transition-[transform,background-color,color,box-shadow] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'rounded-full px-5 py-2.5 text-sm font-semibold transition-[transform,background-color,color,box-shadow,border-color] duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   selectedCategory === category.id
                     ? 'btn-primary py-2.5 px-5'
-                    : 'clay-card rounded-full py-2.5 px-5 text-foreground/85 hover:text-primary',
+                    : 'clay-card rounded-full py-2.5 px-5 text-foreground/80 hover:text-primary hover:border-accent/40',
                 )}
               >
                 {category.title}

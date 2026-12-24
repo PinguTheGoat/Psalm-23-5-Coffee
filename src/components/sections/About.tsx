@@ -75,14 +75,21 @@ const About: FC = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="section-padding bg-background text-foreground"
+      className="relative section-padding bg-background text-foreground overflow-hidden"
     >
-      <div className="container-cafe">
+      <div
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_82%_20%,hsl(38_66%_58%_/_0.07),transparent_48%)]"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 container-cafe">
         {/* Editorial Header */}
         <div className="flex flex-col gap-4 max-w-3xl mb-14 lg:mb-20">
-          <span className="eyebrow-label text-secondary-foreground">
-            01 / Our Story
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-accent/70" aria-hidden="true" />
+            <span className="eyebrow-label text-secondary-foreground">
+              01 / Our Story
+            </span>
+          </div>
           <h2
             ref={headingRef}
             className="font-heading text-4xl sm:text-5xl lg:text-6xl text-foreground leading-[1.05] text-balance"
@@ -95,23 +102,25 @@ const About: FC = () => {
         <div className="about-content grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
           {/* Left Column: Storefront Photo Anchor */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            <div className="about-reveal clay-photo lg:mt-44">
+            <div className="about-reveal group clay-photo lg:mt-44">
               <img
                 src={cafeStorefront}
                 alt="Psalm 23:5 Coffee open-air garden storefront with hanging plants and menu easel"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-72 sm:h-80 object-cover"
+                className="w-full h-72 sm:h-80 object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.03]"
               />
             </div>
-            <p className="about-reveal text-xs uppercase tracking-[0.18em] text-muted-foreground pl-2">
+            <p className="about-reveal flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground pl-2">
+              <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
               Calamba Garden Canopy · Open Daily
             </p>
           </div>
 
-          {/* Right Column: Narrative & Sculpted Clay Value Cards */}
+          {/* Right Column: Narrative & Architectural Value Cards */}
           <div className="lg:col-span-7 flex flex-col gap-8">
-            <div className="about-reveal clay-card p-7 sm:p-9 flex flex-col gap-5">
+            <div className="about-reveal clay-card relative overflow-hidden p-7 sm:p-9 flex flex-col gap-5">
+              <div className="hairline-gold absolute top-0 inset-x-0" aria-hidden="true" />
               <p className="text-lg sm:text-xl text-foreground/95 leading-relaxed text-start text-pretty">
                 At Psalm 23:5 Coffee, we believe in the quiet power of gathering together.
                 Inspired by the scripture that speaks of a table prepared with love and
@@ -125,14 +134,14 @@ const About: FC = () => {
               </p>
             </div>
 
-            {/* Puffy Clay Value Cards */}
+            {/* Architectural Value Cards */}
             <div className="grid sm:grid-cols-3 gap-4">
               {values.map((value) => (
                 <div
                   key={value.number}
-                  className="about-reveal clay-card p-6 flex flex-col gap-3"
+                  className="about-reveal clay-card card-hover p-6 flex flex-col gap-3"
                 >
-                  <span className="clay-well inline-flex size-10 items-center justify-center font-heading italic text-base font-bold text-primary">
+                  <span className="clay-well inline-flex size-10 items-center justify-center rounded-xl border border-accent/25 font-heading italic text-base font-bold text-primary">
                     {value.number}
                   </span>
                   <h3 className="font-heading text-xl font-semibold text-foreground">
