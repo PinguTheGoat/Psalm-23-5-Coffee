@@ -48,7 +48,7 @@ export function createIceCubeGeometry(): THREE.BufferGeometry {
  * Non-color linear data.
  */
 export function createIceBumpTexture(): THREE.CanvasTexture {
-  const size = 256;
+  const size = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -58,7 +58,7 @@ export function createIceBumpTexture(): THREE.CanvasTexture {
     ctx.fillStyle = '#808080';
     ctx.fillRect(0, 0, size, size);
 
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 24; i++) {
       const s1 = Math.sin(i * 19.31) * 43758.5453;
       const s2 = Math.sin(i * 73.17) * 43758.5453;
       const s3 = Math.sin(i * 41.89) * 43758.5453;
@@ -68,7 +68,7 @@ export function createIceBumpTexture(): THREE.CanvasTexture {
 
       const x = r1 * size;
       const y = r2 * size;
-      const rad = 18 + r3 * 42;
+      const rad = 9 + r3 * 21;
       const grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
       const shade = i % 2 === 0 ? 'rgba(215,215,215,0.28)' : 'rgba(55,55,55,0.24)';
       grad.addColorStop(0, shade);
@@ -81,8 +81,8 @@ export function createIceBumpTexture(): THREE.CanvasTexture {
 
     // Fine organic melt veins
     ctx.strokeStyle = 'rgba(225,225,225,0.18)';
-    ctx.lineWidth = 1.5;
-    for (let j = 0; j < 14; j++) {
+    ctx.lineWidth = 1;
+    for (let j = 0; j < 8; j++) {
       const s = Math.sin(j * 91.7) * 12345.67;
       const r = s - Math.floor(s);
       ctx.beginPath();
@@ -112,7 +112,7 @@ export function createIceBumpTexture(): THREE.CanvasTexture {
  * Non-color linear data.
  */
 export function createCupFrostRoughnessMap(): THREE.CanvasTexture {
-  const size = 512;
+  const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -124,20 +124,19 @@ export function createCupFrostRoughnessMap(): THREE.CanvasTexture {
     ctx.fillRect(0, 0, size, size);
 
     // Cold liquid zone: canvas y = 0 is UV v = 1 (top), y = size is v = 0 (bottom)
-    // v from 0.08 to 0.78 corresponds to canvas y from 0.22*size to 0.92*size
     const coldTop = size * 0.2;
     const coldBottom = size * 0.92;
-    const coldGrad = ctx.createLinearGradient(0, coldTop - 24, 0, coldTop + 32);
+    const coldGrad = ctx.createLinearGradient(0, coldTop - 12, 0, coldTop + 16);
     coldGrad.addColorStop(0, 'rgba(48, 48, 48, 0)');
     coldGrad.addColorStop(1, 'rgba(48, 48, 48, 1)');
     ctx.fillStyle = coldGrad;
-    ctx.fillRect(0, coldTop - 24, size, 56);
+    ctx.fillRect(0, coldTop - 12, size, 28);
 
     ctx.fillStyle = 'rgb(48, 48, 48)';
-    ctx.fillRect(0, coldTop + 32, size, coldBottom - (coldTop + 32));
+    ctx.fillRect(0, coldTop + 16, size, coldBottom - (coldTop + 16));
 
     // Soft chilled mist mottling in cold zone
-    for (let i = 0; i < 160; i++) {
+    for (let i = 0; i < 55; i++) {
       const s1 = Math.sin(i * 12.9898) * 43758.5453;
       const s2 = Math.sin(i * 78.233) * 43758.5453;
       const s3 = Math.sin(i * 39.425) * 43758.5453;
@@ -146,8 +145,8 @@ export function createCupFrostRoughnessMap(): THREE.CanvasTexture {
       const r3 = s3 - Math.floor(s3);
 
       const x = r1 * size;
-      const y = coldTop + 16 + r2 * (coldBottom - coldTop - 24);
-      const rad = 10 + r3 * 26;
+      const y = coldTop + 8 + r2 * (coldBottom - coldTop - 12);
+      const rad = 5 + r3 * 13;
       const val = Math.round(38 + (i % 5) * 6);
       const grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
       grad.addColorStop(0, `rgba(${val}, ${val}, ${val}, 0.55)`);
@@ -158,17 +157,17 @@ export function createCupFrostRoughnessMap(): THREE.CanvasTexture {
       ctx.fill();
     }
 
-    // 10 clear vertical condensation drip tracks where droplets cleared the frost
-    for (let d = 0; d < 10; d++) {
+    // 8 clear vertical condensation drip tracks where droplets cleared the frost
+    for (let d = 0; d < 8; d++) {
       const s1 = Math.sin((d + 3) * 47.13) * 43758.5453;
       const s2 = Math.sin((d + 3) * 93.71) * 43758.5453;
       const r1 = s1 - Math.floor(s1);
       const r2 = s2 - Math.floor(s2);
 
       const x = r1 * size;
-      const yStart = coldTop + 20 + r2 * 80;
-      const trackLen = 140 + r1 * 180;
-      const width = 4 + (d % 3) * 2;
+      const yStart = coldTop + 10 + r2 * 40;
+      const trackLen = 70 + r1 * 90;
+      const width = 2 + (d % 3);
 
       const trackGrad = ctx.createLinearGradient(x - width, 0, x + width, 0);
       trackGrad.addColorStop(0, 'rgba(10, 10, 10, 0)');
@@ -191,7 +190,7 @@ export function createCupFrostRoughnessMap(): THREE.CanvasTexture {
  * Non-color linear data.
  */
 export function createBrushedMetalTexture(): THREE.CanvasTexture {
-  const size = 256;
+  const size = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -209,7 +208,7 @@ export function createBrushedMetalTexture(): THREE.CanvasTexture {
       ctx.fillRect(0, y, size, 1);
     }
 
-    for (let i = 0; i < 64; i++) {
+    for (let i = 0; i < 32; i++) {
       const s1 = Math.sin(i * 31.7) * 43758.5453;
       const s2 = Math.sin(i * 67.3) * 43758.5453;
       const r1 = s1 - Math.floor(s1);
@@ -487,7 +486,7 @@ export function createCoffeeBeanGeometry(): THREE.BufferGeometry {
  * Non-color linear data.
  */
 export function createCoffeeBeanBumpTexture(): THREE.CanvasTexture {
-  const size = 256;
+  const size = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -498,7 +497,7 @@ export function createCoffeeBeanBumpTexture(): THREE.CanvasTexture {
     ctx.fillRect(0, 0, size, size);
 
     // Subtle organic roast pores and micro-dimples
-    for (let i = 0; i < 180; i++) {
+    for (let i = 0; i < 50; i++) {
       const s1 = Math.sin(i * 23.17) * 43758.5453;
       const s2 = Math.sin(i * 61.93) * 43758.5453;
       const s3 = Math.sin(i * 37.41) * 43758.5453;
@@ -508,7 +507,7 @@ export function createCoffeeBeanBumpTexture(): THREE.CanvasTexture {
 
       const x = r1 * size;
       const y = r2 * size;
-      const rad = 4 + r3 * 14;
+      const rad = 2 + r3 * 7;
       const shade = i % 2 === 0 ? 'rgba(182,182,182,0.22)' : 'rgba(68,68,68,0.24)';
       const grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
       grad.addColorStop(0, shade);

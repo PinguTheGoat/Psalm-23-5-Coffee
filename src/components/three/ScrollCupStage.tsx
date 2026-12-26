@@ -1,7 +1,7 @@
 import { FC, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
+import { ContactShadows, Environment, Lightformer, Preload } from '@react-three/drei';
 import { CanvasErrorBoundary } from './CanvasErrorBoundary';
 import { PsalmIcedCup } from './PsalmIcedCup';
 import { CoffeeParticles } from './CoffeeParticles';
@@ -115,12 +115,10 @@ const CupGroundedShadow: FC<{ reduceMotion?: boolean }> = ({ reduceMotion = fals
 
 const CupStudioLights: FC = () => (
   <>
-    <hemisphereLight args={['#fffaf0', '#231b15', 0.68]} />
-    <directionalLight position={[4.5, 6.5, 5.5]} intensity={2.4} color="#fff4e2" />
-    <directionalLight position={[-4.5, 3.2, -4.0]} intensity={1.7} color="#dff2e8" />
-    <pointLight position={[2.2, -0.7, 3.3]} intensity={15} distance={10} decay={2} color="#ffd08e" />
-    <pointLight position={[-2.6, 1.8, -2.8]} intensity={10} distance={9} decay={2} color="#f5cf8e" />
-    <Environment resolution={256} frames={1}>
+    <hemisphereLight args={['#fffaf0', '#231b15', 0.72]} />
+    <directionalLight position={[4.5, 6.5, 5.5]} intensity={2.45} color="#fff4e2" />
+    <directionalLight position={[-4.5, 3.2, -4.0]} intensity={1.75} color="#dff2e8" />
+    <Environment resolution={128} frames={1}>
       {/* Main warm softbox key */}
       <Lightformer
         form="rect"
@@ -195,6 +193,23 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
+function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return window.matchMedia('(min-width: 1024px)').matches;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setIsDesktop(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isDesktop;
+}
+
 /**
  * Fixed desktop 3D stage that stays above backgrounds and follows GSAP ScrollTrigger.
  * Pauses frameloop when scrolled past the upper half of the page.
@@ -204,6 +219,9 @@ export const ScrollCupStage: FC<{ active?: boolean; elevated?: boolean }> = ({
   elevated = false,
 }) => {
   const reduceMotion = usePrefersReducedMotion();
+  const isDesktop = useIsDesktop();
+
+  if (!isDesktop) return null;
 
   return (
     <div
@@ -217,7 +235,7 @@ export const ScrollCupStage: FC<{ active?: boolean; elevated?: boolean }> = ({
       <CanvasErrorBoundary>
         <Canvas
           frameloop={active ? 'always' : 'demand'}
-          dpr={[1, 1.75]}
+          dpr={[1, 1.5]}
           camera={{ position: [0, 0.25, 7.8], fov: 35 }}
           eventSource={typeof document !== 'undefined' ? document.body : undefined}
           eventPrefix="client"
@@ -241,6 +259,7 @@ export const ScrollCupStage: FC<{ active?: boolean; elevated?: boolean }> = ({
               moteCount={36}
             />
             <PsalmIcedCup mode="scroll" reduceMotion={reduceMotion} />
+            <Preload all />
           </Suspense>
         </Canvas>
       </CanvasErrorBoundary>
@@ -253,12 +272,15 @@ export const ScrollCupStage: FC<{ active?: boolean; elevated?: boolean }> = ({
  */
 export const HeroCupMobile: FC = () => {
   const reduceMotion = usePrefersReducedMotion();
+  const isDesktop = useIsDesktop();
+
+  if (isDesktop) return null;
 
   return (
     <div className="lg:hidden relative mx-auto h-[320px] w-full max-w-[300px]" aria-hidden="true">
       <CanvasErrorBoundary>
         <Canvas
-          dpr={[1, 1.75]}
+          dpr={[1, 1.5]}
           camera={{ position: [0, 0.1, 5.2], fov: 36 }}
           gl={{
             alpha: true,

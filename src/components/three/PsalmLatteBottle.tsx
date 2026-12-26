@@ -398,12 +398,12 @@ function createBaseRimGeometry(): THREE.BufferGeometry {
 
 function buildBottleLabelTexture(flavor: BottleFlavor): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1280;
+  canvas.width = 512;
+  canvas.height = 640;
   const ctx = canvas.getContext('2d');
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = 4;
 
   const title = flavor === 'spanish' ? 'SPANISH LATTE' : 'CHOCO DRIZZLE';
   const subtitle =
@@ -414,69 +414,69 @@ function buildBottleLabelTexture(flavor: BottleFlavor): THREE.CanvasTexture {
 
     // Clean warm-white paper stock
     ctx.fillStyle = '#f8f6f0';
-    ctx.fillRect(0, 0, 1024, 1280);
+    ctx.fillRect(0, 0, 512, 640);
 
     // Subtle paper fiber grain
-    for (let i = 0; i < 900; i++) {
+    for (let i = 0; i < 180; i++) {
       const s1 = Math.sin(i * 12.9898) * 43758.5453;
       const s2 = Math.sin(i * 78.233) * 43758.5453;
-      const x = (s1 - Math.floor(s1)) * 1024;
-      const y = (s2 - Math.floor(s2)) * 1280;
+      const x = (s1 - Math.floor(s1)) * 512;
+      const y = (s2 - Math.floor(s2)) * 640;
       ctx.fillStyle = i % 2 === 0 ? 'rgba(60,45,30,0.025)' : 'rgba(255,255,255,0.04)';
-      ctx.fillRect(x, y, 3, 2);
+      ctx.fillRect(x, y, 2, 1.5);
     }
 
     // Crisp outer botanical border & inner gold rule
     ctx.strokeStyle = '#154230';
-    ctx.lineWidth = 10;
-    ctx.strokeRect(42, 42, 940, 1196);
+    ctx.lineWidth = 5;
+    ctx.strokeRect(21, 21, 470, 598);
 
     ctx.strokeStyle = '#c6a255';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(66, 66, 892, 1148);
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(33, 33, 446, 574);
 
     if (logoImg) {
       ctx.save();
       ctx.beginPath();
-      ctx.arc(512, 300, 178, 0, Math.PI * 2);
+      ctx.arc(256, 150, 89, 0, Math.PI * 2);
       ctx.clip();
-      ctx.drawImage(logoImg, 334, 122, 356, 356);
+      ctx.drawImage(logoImg, 167, 61, 178, 178);
       ctx.restore();
     }
 
     ctx.fillStyle = '#154230';
     ctx.textAlign = 'center';
-    ctx.font = '700 66px Georgia, serif';
-    ctx.fillText('PSALM 23:5', 512, 588);
+    ctx.font = '700 33px Georgia, serif';
+    ctx.fillText('PSALM 23:5', 256, 294);
 
     // Thin horizontal rule with tiny end-dots (matching coffee-latte.jpg)
     ctx.fillStyle = '#2d221b';
-    ctx.fillRect(260, 636, 504, 3);
+    ctx.fillRect(130, 318, 252, 1.5);
     ctx.beginPath();
-    ctx.arc(260, 637.5, 6, 0, Math.PI * 2);
-    ctx.arc(764, 637.5, 6, 0, Math.PI * 2);
+    ctx.arc(130, 318.75, 3, 0, Math.PI * 2);
+    ctx.arc(382, 318.75, 3, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#1f1813';
-    ctx.font = '700 58px system-ui, sans-serif';
-    ctx.fillText(title, 512, 728);
+    ctx.font = '700 29px system-ui, sans-serif';
+    ctx.fillText(title, 256, 364);
 
     ctx.fillStyle = '#2d221b';
-    ctx.fillRect(260, 774, 504, 3);
+    ctx.fillRect(130, 387, 252, 1.5);
     ctx.beginPath();
-    ctx.arc(260, 775.5, 6, 0, Math.PI * 2);
-    ctx.arc(764, 775.5, 6, 0, Math.PI * 2);
+    ctx.arc(130, 387.75, 3, 0, Math.PI * 2);
+    ctx.arc(382, 387.75, 3, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#5b4c3f';
-    ctx.font = '600 32px system-ui, sans-serif';
-    ctx.fillText(subtitle, 512, 858);
+    ctx.font = '600 16px system-ui, sans-serif';
+    ctx.fillText(subtitle, 256, 429);
 
     ctx.fillStyle = '#154230';
-    ctx.font = '600 28px system-ui, sans-serif';
-    ctx.fillText('CONSUME AFTER OPENING', 512, 1020);
-    ctx.font = '500 26px system-ui, sans-serif';
-    ctx.fillText('CRAFTED FRESH DAILY · CALAMBA · LIPA', 512, 1072);
+    ctx.font = '600 14px system-ui, sans-serif';
+    ctx.fillText('CONSUME AFTER OPENING', 256, 510);
+    ctx.font = '500 13px system-ui, sans-serif';
+    ctx.fillText('CRAFTED FRESH DAILY · CALAMBA · LIPA', 256, 536);
 
     texture.needsUpdate = true;
   };

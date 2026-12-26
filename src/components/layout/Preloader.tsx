@@ -83,8 +83,8 @@ const Preloader: FC<PreloaderProps> = ({ onComplete }) => {
       fill: 0.04,
     });
 
-    // Synchronized mobile SVG shaker animation
-    const mobileTl = gsap.timeline();
+    // Synchronized mobile SVG shaker animation (paused until first WebGL frame settles)
+    const mobileTl = gsap.timeline({ paused: true });
     if (mobileShakerRef.current && mobileStreamRef.current && mobileLiquidRef.current) {
       gsap.set(mobileShakerRef.current, { x: 42, y: -34, rotation: 10, opacity: 0 });
       gsap.set(mobileStreamRef.current, { scaleY: 0, transformOrigin: 'top center', opacity: 0 });
@@ -122,14 +122,19 @@ const Preloader: FC<PreloaderProps> = ({ onComplete }) => {
         );
     }
 
-    const pourTl = playShakerPour(0, {
-      fromEmpty: true,
-      onProgress: (pct) => setProgress(pct),
-      onComplete: finishCurtain,
-    });
+    let pourTl: gsap.core.Timeline | undefined;
+    const startTimer = window.setTimeout(() => {
+      mobileTl.play();
+      pourTl = playShakerPour(0, {
+        fromEmpty: true,
+        onProgress: (pct) => setProgress(pct),
+        onComplete: finishCurtain,
+      });
+    }, 120);
 
     return () => {
-      pourTl.kill();
+      window.clearTimeout(startTimer);
+      pourTl?.kill();
       mobileTl.kill();
       document.body.style.overflow = '';
       lenis?.start();

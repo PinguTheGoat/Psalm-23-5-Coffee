@@ -58,6 +58,13 @@ const NOISE_GLSL = /* glsl */ `
     }
     return v;
   }
+
+  float fbm2(vec3 p) {
+    float v = 0.5 * noise3D(p);
+    p = p * 2.04 + vec3(1.7, 9.2, 4.3);
+    v += 0.25 * noise3D(p);
+    return v;
+  }
 `;
 
 const LIQUID_VERTEX_SHADER = /* glsl */ `
@@ -100,58 +107,67 @@ const LIQUID_FRAGMENT_SHADER = /* glsl */ `
     float h = clamp(vUv.y, 0.0, 1.0);
     vec3 p = vLocalPos * 3.2 + vec3(0.0, -uTime * 0.06, 0.0);
     vec3 warp = vec3(
-      fbm3(p + vec3(1.2, 0.4, 2.3)),
-      fbm3(p + vec3(5.1, 3.2, 1.1)),
-      fbm3(p + vec3(2.8, 7.4, 4.9))
+      fbm2(p + vec3(1.2, 0.4, 2.3)),
+      fbm2(p + vec3(5.1, 3.2, 1.1)),
+      fbm2(p + vec3(2.8, 7.4, 4.9))
     );
     float marble = fbm3(p * 1.35 + warp * 1.65);
-    float fineCloud = fbm3(p * 3.6 - warp * 1.1);
+    float fineCloud = fbm2(p * 3.6 - warp * 1.1);
 
     // 0: Love Psalm Signature Latte (condensed milk pool -> caramel iced latte -> espresso crema)
-    vec3 latteBot = srgbToLinear(vec3(0.941, 0.871, 0.753)); // #f0dec0
-    vec3 latteMid = srgbToLinear(vec3(0.635, 0.424, 0.239)); // #a26c3d
-    vec3 latteTop = srgbToLinear(vec3(0.255, 0.125, 0.059)); // #41200f
-    float latteBand = clamp(h + (marble - 0.5) * 0.42 + (fineCloud - 0.5) * 0.16, 0.0, 1.0);
-    vec3 latteCol = mix(
-      mix(latteBot, latteMid, smoothstep(0.06, 0.46, latteBand)),
-      latteTop,
-      smoothstep(0.56, 0.96, latteBand)
-    );
+    vec3 latteCol = vec3(0.0);
+    if (uFlavor < 0.999) {
+      vec3 latteBot = srgbToLinear(vec3(0.941, 0.871, 0.753)); // #f0dec0
+      vec3 latteMid = srgbToLinear(vec3(0.635, 0.424, 0.239)); // #a26c3d
+      vec3 latteTop = srgbToLinear(vec3(0.255, 0.125, 0.059)); // #41200f
+      float latteBand = clamp(h + (marble - 0.5) * 0.42 + (fineCloud - 0.5) * 0.16, 0.0, 1.0);
+      latteCol = mix(
+        mix(latteBot, latteMid, smoothstep(0.06, 0.46, latteBand)),
+        latteTop,
+        smoothstep(0.56, 0.96, latteBand)
+      );
+    }
 
     // 1: Time Strawberry Matcha (ruby compote + pulp specks -> oat milk -> ceremonial matcha)
-    vec3 berryBase = srgbToLinear(vec3(0.690, 0.106, 0.157)); // #b01b28
-    vec3 berryPulp = srgbToLinear(vec3(0.431, 0.047, 0.082)); // #6e0c15
-    vec3 oatMilk = srgbToLinear(vec3(0.949, 0.914, 0.847));   // #f2e9d8
-    vec3 matchaDeep = srgbToLinear(vec3(0.271, 0.478, 0.180)); // #457a2e
-    vec3 matchaBright = srgbToLinear(vec3(0.384, 0.600, 0.251)); // #629940
+    vec3 matchaCol = vec3(0.0);
+    if (uFlavor > 0.001 && uFlavor < 1.999) {
+      vec3 berryBase = srgbToLinear(vec3(0.690, 0.106, 0.157)); // #b01b28
+      vec3 berryPulp = srgbToLinear(vec3(0.431, 0.047, 0.082)); // #6e0c15
+      vec3 oatMilk = srgbToLinear(vec3(0.949, 0.914, 0.847));   // #f2e9d8
+      vec3 matchaDeep = srgbToLinear(vec3(0.271, 0.478, 0.180)); // #457a2e
+      vec3 matchaBright = srgbToLinear(vec3(0.384, 0.600, 0.251)); // #629940
 
-    float pulpMask = smoothstep(0.64, 0.78, fbm3(vLocalPos * 11.5 + vec3(2.1)));
-    vec3 strawberryCol = mix(berryBase, berryPulp, pulpMask * 0.85);
-    float berryTendril = clamp(h + (marble - 0.5) * 0.36, 0.0, 1.0);
-    float matchaSwirl = clamp(h + (fineCloud - 0.5) * 0.32 + (marble - 0.5) * 0.25, 0.0, 1.0);
-    vec3 matchaLayer = mix(matchaDeep, matchaBright, smoothstep(0.35, 0.75, fineCloud));
-    vec3 matchaCol = mix(
-      mix(strawberryCol, oatMilk, smoothstep(0.14, 0.44, berryTendril)),
-      matchaLayer,
-      smoothstep(0.56, 0.86, matchaSwirl)
-    );
+      float pulpMask = smoothstep(0.64, 0.78, fbm2(vLocalPos * 11.5 + vec3(2.1)));
+      vec3 strawberryCol = mix(berryBase, berryPulp, pulpMask * 0.85);
+      float berryTendril = clamp(h + (marble - 0.5) * 0.36, 0.0, 1.0);
+      float matchaSwirl = clamp(h + (fineCloud - 0.5) * 0.32 + (marble - 0.5) * 0.25, 0.0, 1.0);
+      vec3 matchaLayer = mix(matchaDeep, matchaBright, smoothstep(0.35, 0.75, fineCloud));
+      matchaCol = mix(
+        mix(strawberryCol, oatMilk, smoothstep(0.14, 0.44, berryTendril)),
+        matchaLayer,
+        smoothstep(0.56, 0.86, matchaSwirl)
+      );
+    }
 
     // 2: Patience Mocha Latte (Belgian chocolate drizzle streaks -> velvety mocha -> cocoa foam)
-    vec3 chocoStreak = srgbToLinear(vec3(0.118, 0.055, 0.031)); // #1e0e08
-    vec3 mochaBot = srgbToLinear(vec3(0.369, 0.216, 0.133));    // #5e3722
-    vec3 mochaMid = srgbToLinear(vec3(0.608, 0.424, 0.282));    // #9b6c48
-    vec3 mochaTop = srgbToLinear(vec3(0.780, 0.620, 0.471));    // #c79e78
+    vec3 mochaCol = vec3(0.0);
+    if (uFlavor > 1.001) {
+      vec3 chocoStreak = srgbToLinear(vec3(0.118, 0.055, 0.031)); // #1e0e08
+      vec3 mochaBot = srgbToLinear(vec3(0.369, 0.216, 0.133));    // #5e3722
+      vec3 mochaMid = srgbToLinear(vec3(0.608, 0.424, 0.282));    // #9b6c48
+      vec3 mochaTop = srgbToLinear(vec3(0.780, 0.620, 0.471));    // #c79e78
 
-    float streakCoord = atan(vLocalPos.z, vLocalPos.x) * 3.8 + sin(vLocalPos.y * 4.5 + marble * 4.0) * 0.7;
-    float streakNoise = fbm3(vec3(streakCoord, vLocalPos.y * 0.9, 1.4));
-    float drizzleMask = smoothstep(0.60, 0.76, streakNoise) * (1.0 - smoothstep(0.65, 0.98, h));
-    float mochaBand = clamp(h + (marble - 0.5) * 0.34, 0.0, 1.0);
-    vec3 mochaBase = mix(
-      mix(mochaBot, mochaMid, smoothstep(0.12, 0.54, mochaBand)),
-      mochaTop,
-      smoothstep(0.62, 0.95, mochaBand)
-    );
-    vec3 mochaCol = mix(mochaBase, chocoStreak, drizzleMask * 0.82);
+      float streakCoord = atan(vLocalPos.z, vLocalPos.x) * 3.8 + sin(vLocalPos.y * 4.5 + marble * 4.0) * 0.7;
+      float streakNoise = fbm2(vec3(streakCoord, vLocalPos.y * 0.9, 1.4));
+      float drizzleMask = smoothstep(0.60, 0.76, streakNoise) * (1.0 - smoothstep(0.65, 0.98, h));
+      float mochaBand = clamp(h + (marble - 0.5) * 0.34, 0.0, 1.0);
+      vec3 mochaBase = mix(
+        mix(mochaBot, mochaMid, smoothstep(0.12, 0.54, mochaBand)),
+        mochaTop,
+        smoothstep(0.62, 0.95, mochaBand)
+      );
+      mochaCol = mix(mochaBase, chocoStreak, drizzleMask * 0.82);
+    }
 
     float t1 = clamp(uFlavor, 0.0, 1.0);
     float t2 = clamp(uFlavor - 1.0, 0.0, 1.0);
@@ -462,6 +478,23 @@ export const PsalmIcedCup: FC<PsalmIcedCupProps> = ({
     () => createFresnelRimMaterial({ color: '#f4f9ff', rimPower: 3.1, opacity: 0.72 }),
     [],
   );
+  const rimAccentMaterial = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: '#ffffff',
+        roughness: 0.025,
+        metalness: 0.02,
+        ior: 1.49,
+        reflectivity: 1,
+        clearcoat: 1,
+        clearcoatRoughness: 0.015,
+        envMapIntensity: 3.4,
+        transparent: true,
+        opacity: 0.42,
+        depthWrite: false,
+      }),
+    [],
+  );
 
   const liquidUniforms = useMemo(
     () => ({
@@ -491,32 +524,32 @@ export const PsalmIcedCup: FC<PsalmIcedCupProps> = ({
 
   const decalTexture = useMemo(() => {
     const canvas = document.createElement('canvas');
-    canvas.width = 1024;
-    canvas.height = 1024;
+    canvas.width = 512;
+    canvas.height = 512;
     const ctx = canvas.getContext('2d');
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 8;
+    texture.anisotropy = 4;
 
     if (ctx) {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
-        ctx.clearRect(0, 0, 1024, 1024);
+        ctx.clearRect(0, 0, 512, 512);
 
         // Crisp circular emblem
         ctx.save();
         ctx.beginPath();
-        ctx.arc(512, 512, 412, 0, Math.PI * 2);
+        ctx.arc(256, 256, 206, 0, Math.PI * 2);
         ctx.clip();
-        ctx.drawImage(img, 100, 100, 824, 824);
+        ctx.drawImage(img, 50, 50, 412, 412);
         ctx.restore();
 
         // Fine satin-gold edge ring
         ctx.beginPath();
-        ctx.arc(512, 512, 414, 0, Math.PI * 2);
+        ctx.arc(256, 256, 207, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(212, 175, 98, 0.78)';
-        ctx.lineWidth = 6;
+        ctx.lineWidth = 3;
         ctx.stroke();
 
         texture.needsUpdate = true;
@@ -626,6 +659,7 @@ export const PsalmIcedCup: FC<PsalmIcedCupProps> = ({
       frostRoughnessMap.dispose();
       brushedMetalMap.dispose();
       fresnelRimMat.dispose();
+      rimAccentMaterial.dispose();
       decalTexture.dispose();
     };
   }, [
@@ -641,6 +675,7 @@ export const PsalmIcedCup: FC<PsalmIcedCupProps> = ({
     frostRoughnessMap,
     brushedMetalMap,
     fresnelRimMat,
+    rimAccentMaterial,
     decalTexture,
   ]);
 
@@ -883,17 +918,14 @@ export const PsalmIcedCup: FC<PsalmIcedCupProps> = ({
           scale={[1, 1, 1.55]}
           renderOrder={3}
         >
-          <meshPhysicalMaterial
+          <meshStandardMaterial
             ref={capillaryMatRef}
             color="#c89968"
-            roughness={0.03}
+            roughness={0.14}
             metalness={0.02}
-            ior={1.42}
-            clearcoat={1}
-            clearcoatRoughness={0.015}
-            envMapIntensity={3.2}
+            envMapIntensity={1.6}
             transparent
-            opacity={0.64}
+            opacity={0.78}
             depthWrite={false}
           />
         </mesh>
@@ -961,21 +993,13 @@ export const PsalmIcedCup: FC<PsalmIcedCupProps> = ({
         <mesh geometry={cupGeometry} material={fresnelRimMat} renderOrder={4} />
 
         {/* Thick Rolled Drinking Lip, Specular Catchlight Rim & Base Foot Ring */}
-        <mesh position={[0, 0.925, 0]} rotation={[Math.PI / 2, 0, 0]} renderOrder={4}>
+        <mesh
+          position={[0, 0.925, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={rimAccentMaterial}
+          renderOrder={4}
+        >
           <torusGeometry args={[0.708, 0.026, 16, 64]} />
-          <meshPhysicalMaterial
-            color="#ffffff"
-            roughness={0.02}
-            metalness={0.02}
-            ior={1.49}
-            reflectivity={1}
-            clearcoat={1}
-            clearcoatRoughness={0.015}
-            envMapIntensity={3.6}
-            transparent
-            opacity={0.44}
-            depthWrite={false}
-          />
         </mesh>
         <mesh position={[0, 0.946, 0]} rotation={[Math.PI / 2, 0, 0]} renderOrder={5}>
           <torusGeometry args={[0.712, 0.0085, 12, 64]} />
@@ -993,32 +1017,23 @@ export const PsalmIcedCup: FC<PsalmIcedCupProps> = ({
             depthWrite={false}
           />
         </mesh>
-        <mesh position={[0, -0.925, 0]} rotation={[Math.PI / 2, 0, 0]} renderOrder={4}>
+        <mesh
+          position={[0, -0.925, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={rimAccentMaterial}
+          renderOrder={4}
+        >
           <torusGeometry args={[0.475, 0.022, 14, 48]} />
-          <meshPhysicalMaterial
-            color="#ffffff"
-            roughness={0.03}
-            metalness={0.02}
-            ior={1.49}
-            reflectivity={1}
-            clearcoat={1}
-            clearcoatRoughness={0.02}
-            envMapIntensity={3.0}
-            transparent
-            opacity={0.38}
-            depthWrite={false}
-          />
         </mesh>
 
         {/* Crisp Laminated Psalm 23:5 Front Decal */}
         <mesh geometry={decalGeometry} position={[0, -0.04, 0]} renderOrder={5}>
-          <meshPhysicalMaterial
+          <meshStandardMaterial
             map={decalTexture}
             transparent
-            roughness={0.26}
-            metalness={0.04}
-            clearcoat={0.45}
-            clearcoatRoughness={0.2}
+            roughness={0.22}
+            metalness={0.05}
+            envMapIntensity={1.4}
             depthWrite={false}
             polygonOffset
             polygonOffsetFactor={-2}
@@ -1059,12 +1074,11 @@ export const PsalmIcedCup: FC<PsalmIcedCupProps> = ({
         {/* Hollow Satin Reusable Straw */}
         <group position={[-0.26, 0.72, -0.06]} rotation={[0.06, 0, 0.22]}>
           <mesh geometry={strawGeometry} position={[0, 0.08, 0]}>
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               color="#184735"
               roughness={0.18}
-              metalness={0.05}
-              clearcoat={0.65}
-              clearcoatRoughness={0.14}
+              metalness={0.06}
+              envMapIntensity={1.5}
             />
           </mesh>
           <mesh position={[0, 0.62, 0]}>

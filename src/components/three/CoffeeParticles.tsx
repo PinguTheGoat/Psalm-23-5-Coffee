@@ -131,15 +131,13 @@ export const CoffeeParticles: FC<CoffeeParticlesProps> = ({
 
   const beanMaterial = useMemo(
     () =>
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: '#ffffff',
-        roughness: 0.34,
-        metalness: 0.04,
-        clearcoat: 0.58,
-        clearcoatRoughness: 0.24,
+        roughness: 0.28,
+        metalness: 0.06,
         bumpMap: beanBumpMap,
         bumpScale: 0.012,
-        envMapIntensity: 1.95,
+        envMapIntensity: 1.85,
       }),
     [beanBumpMap],
   );
