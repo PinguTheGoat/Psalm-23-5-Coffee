@@ -28,20 +28,18 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { name: 'Story', href: '#about' },
-  { name: 'Flight', href: '#flight' },
+  { name: 'Drinks', href: '#flight' },
   { name: 'Menu', href: '#menu' },
-  { name: 'Lounge', href: '#lounge' },
-  { name: 'Community', href: '#community' },
+  { name: 'Our story', href: '#about' },
+  { name: 'The lounge', href: '#lounge' },
 ];
 
 export const FOOTER_LINKS: NavLinkItem[] = [
-  { name: 'Home', href: '#home' },
-  { name: 'Our Story', href: '#about' },
-  { name: 'Signature Flight', href: '#flight' },
+  { name: 'Signature drinks', href: '#flight' },
   { name: 'Menu', href: '#menu' },
-  { name: 'The Lounge', href: '#lounge' },
-  { name: 'Visit Us', href: '#visit' },
+  { name: 'Our story', href: '#about' },
+  { name: 'The lounge', href: '#lounge' },
+  { name: 'Visit us', href: '#visit' },
 ];
 
 export const BRANCHES: Branch[] = [

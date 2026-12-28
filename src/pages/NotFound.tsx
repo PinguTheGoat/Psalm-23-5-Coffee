@@ -17,7 +17,7 @@ const NotFound = () => {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background px-6">
       <div className="text-center max-w-md">
-        <p className="text-secondary-foreground font-medium tracking-widest uppercase text-sm mb-3">
+        <p className="text-muted-foreground mb-3">
           404
         </p>
         <h1 className="mb-4 text-4xl font-heading font-semibold text-foreground text-balance">
@@ -26,7 +26,7 @@ const NotFound = () => {
         <p className="mb-8 text-base text-muted-foreground text-pretty">
           Check the web address or return to the Psalm 23:5 Coffee homepage.
         </p>
-        <Link to="/" className="btn-primary">
+        <Link to="/" className="btn bg-primary text-primary-foreground hover:bg-sanctuary">
           Return to Home
         </Link>
       </div>

@@ -35,7 +35,8 @@ export const SmoothScrollProvider: FC<SmoothScrollProviderProps> = ({ children }
       lenisRef.current?.lenis?.raf(time * 1000);
     };
 
-    gsap.ticker.add(update);
+    // First in line, so everything drawn this frame uses this frame's scroll position
+    gsap.ticker.add(update, false, true);
     gsap.ticker.lagSmoothing(0);
 
     return () => {

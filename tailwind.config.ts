@@ -19,7 +19,7 @@ export default {
     extend: {
       fontFamily: {
         heading: ['Fraunces', 'Georgia', 'serif'],
-        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        body: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,10 +52,6 @@ export default {
           DEFAULT: "hsl(var(--sanctuary))",
           elevated: "hsl(var(--sanctuary-elevated))",
           foreground: "hsl(var(--sanctuary-foreground))",
-        },
-        clay: {
-          sage: "hsl(var(--clay-sage))",
-          well: "hsl(var(--clay-well))",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",

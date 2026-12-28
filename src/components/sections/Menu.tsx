@@ -1,215 +1,119 @@
-import { FC, useRef, useState } from 'react';
-import { Badge } from '@/components/ui/badge';
-import { BottleShowcase } from '@/components/three/BottleShowcase';
-import { MENU_CATEGORIES, MenuCategory } from '@/data/menu';
-import { Flip, gsap, useGSAP } from '@/lib/gsap';
+import { FC } from 'react';
+import pastries from '@/assets/images/pastries.webp';
+import bottles from '@/assets/images/bottles.webp';
+import { MENU_CATEGORIES, MenuItem } from '@/data/menu';
+import TurningCup from '@/components/ui/TurningCup';
 import { cn } from '@/lib/utils';
 
 const IntensityDots: FC<{ level: number }> = ({ level }) => (
   <span
-    className="inline-flex items-center gap-1"
-    aria-label={`Espresso intensity ${level} out of 5`}
+    role="img"
+    aria-label={`Espresso strength ${level} out of 5`}
+    className="inline-flex items-center gap-1 align-middle"
   >
-    {Array.from({ length: 5 }, (_, idx) => (
+    {Array.from({ length: 5 }, (_, i) => (
       <span
-        key={idx}
-        className={cn(
-          'size-1.5 rounded-full',
-          idx < level ? 'bg-primary' : 'bg-primary/20',
-        )}
+        key={i}
+        className={cn('size-[7px] rounded-full', i < level ? 'bg-primary' : 'bg-primary/20')}
       />
     ))}
   </span>
 );
 
-const MenuCategoryCard: FC<{ category: MenuCategory }> = ({ category }) => (
-  <article
-    data-flip-id={`cat-${category.id}`}
-    className="menu-flip-card group clay-card card-hover overflow-hidden flex flex-col"
-  >
-    {/* Category Header Image */}
-    <div className="relative h-48 overflow-hidden border-b border-foreground/[0.08]">
-      <img
-        src={category.image}
-        alt={category.imageAlt}
-        loading="lazy"
-        decoding="async"
-        className="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-sanctuary/92 via-sanctuary/35 to-transparent" />
-      <div className="absolute bottom-4 left-6 right-6">
-        <p className="eyebrow-label text-accent-bright mb-1">{category.subtitle}</p>
-        <h3 className="font-heading text-3xl text-sanctuary-foreground">
-          {category.title}
-        </h3>
-      </div>
-    </div>
-
-    {/* Menu Items Ledger */}
-    <div className="p-6 lg:p-7 flex flex-col divide-y divide-foreground/[0.08] flex-1">
-      {category.items.map((item) => (
-        <div
-          key={item.name}
-          className="py-3.5 first:pt-0 last:pb-0 flex justify-between items-start gap-4"
-        >
-          <div className="min-w-0 flex flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h4 className="font-medium text-foreground">{item.name}</h4>
-              {item.badge && (
-                <Badge
-                  variant="secondary"
-                  className="font-medium border border-primary/15 bg-secondary/75 text-secondary-foreground"
-                >
-                  {item.badge}
-                </Badge>
-              )}
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {item.description}
-            </p>
-            {item.intensity && <IntensityDots level={item.intensity} />}
-          </div>
-          <span className="text-primary font-semibold tabular-nums shrink-0 pt-0.5">
-            {item.price}
-          </span>
-        </div>
-      ))}
-    </div>
-  </article>
+const Item: FC<{ item: MenuItem }> = ({ item }) => (
+  <li className="grid grid-cols-[1fr_auto] gap-x-6 py-5 border-t border-foreground/15">
+    <h4 className="text-xl sm:text-2xl leading-snug tracking-[-0.015em]">{item.name}</h4>
+    <p className="text-lg sm:text-xl text-right font-semibold tabular-nums text-primary">
+      {item.price}
+    </p>
+    <p className="mt-1 text-muted-foreground leading-relaxed">
+      {item.description}
+      {item.badge && <span className="font-semibold text-primary">. {item.badge}</span>}
+    </p>
+    {item.intensity && (
+      <span className="self-end pb-1 justify-self-end">
+        <IntensityDots level={item.intensity} />
+      </span>
+    )}
+  </li>
 );
 
-const Menu: FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const gridRef = useRef<HTMLDivElement>(null);
-  const flipStateRef = useRef<Flip.FlipState | null>(null);
-
-  const visibleCategories =
-    selectedCategory === 'all'
-      ? MENU_CATEGORIES
-      : MENU_CATEGORIES.filter((cat) => cat.id === selectedCategory);
-
-  const handleSelectCategory = (id: string) => {
-    if (id === selectedCategory) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion && gridRef.current) {
-      flipStateRef.current = Flip.getState('.menu-flip-card');
-    } else {
-      flipStateRef.current = null;
-    }
-    setSelectedCategory(id);
-  };
-
-  useGSAP(
-    () => {
-      if (!flipStateRef.current) return;
-      Flip.from(flipStateRef.current, {
-        duration: 0.45,
-        ease: 'power2.inOut',
-        absolute: false,
-        scale: true,
-        stagger: 0.05,
-        onEnter: (elements) =>
-          gsap.fromTo(
-            elements,
-            { opacity: 0, scale: 0.96 },
-            { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' },
-          ),
-      });
-      flipStateRef.current = null;
-    },
-    { dependencies: [selectedCategory], scope: gridRef },
-  );
-
+const Category: FC<{ id: string; className?: string }> = ({ id, className }) => {
+  const category = MENU_CATEGORIES.find((c) => c.id === id);
+  if (!category) return null;
   return (
-    <section
-      id="menu"
-      className="relative section-padding bg-gradient-to-b from-clay-sage/50 via-clay-sage/35 to-background text-foreground overflow-hidden"
-    >
-      <div
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_18%_12%,hsl(38_66%_58%_/_0.08),transparent_44%)]"
-        aria-hidden="true"
-      />
-      <div className="relative z-10 container-cafe">
-        {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <div className="flex flex-col gap-3 max-w-2xl">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-accent/70" aria-hidden="true" />
-              <span className="eyebrow-label text-secondary-foreground">
-                03 / The Menu
-              </span>
-            </div>
-            <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-foreground leading-[1.05] text-balance">
-              Crafted for Quiet Moments
-            </h2>
-            <p className="text-muted-foreground text-base sm:text-lg text-pretty">
-              Carefully crafted drinks and treats made with love, perfect for your moment
-              of rest.
-            </p>
-          </div>
-
-          {/* Filter Pills (GSAP Flip enabled) */}
-          <div
-            role="group"
-            aria-label="Filter menu categories"
-            className="flex flex-wrap gap-2.5"
-          >
-            <button
-              type="button"
-              onClick={() => handleSelectCategory('all')}
-              aria-pressed={selectedCategory === 'all'}
-              className={cn(
-                'rounded-full px-5 py-2.5 text-sm font-semibold transition-[transform,background-color,color,box-shadow,border-color] duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                selectedCategory === 'all'
-                  ? 'btn-primary py-2.5 px-5'
-                  : 'clay-card rounded-full py-2.5 px-5 text-foreground/80 hover:text-primary hover:border-accent/40',
-              )}
-            >
-              All
-            </button>
-            {MENU_CATEGORIES.map((category) => (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => handleSelectCategory(category.id)}
-                aria-pressed={selectedCategory === category.id}
-                className={cn(
-                  'rounded-full px-5 py-2.5 text-sm font-semibold transition-[transform,background-color,color,box-shadow,border-color] duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  selectedCategory === category.id
-                    ? 'btn-primary py-2.5 px-5'
-                    : 'clay-card rounded-full py-2.5 px-5 text-foreground/80 hover:text-primary hover:border-accent/40',
-                )}
-              >
-                {category.title}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Menu Grid */}
-        <div
-          ref={gridRef}
-          className={cn(
-            'grid gap-8',
-            selectedCategory === 'all'
-              ? 'md:grid-cols-2 lg:grid-cols-3'
-              : 'max-w-xl mx-auto',
-          )}
-        >
-          {visibleCategories.map((category) => (
-            <MenuCategoryCard key={category.id} category={category} />
-          ))}
-        </div>
-
-        <p className="text-center text-muted-foreground text-sm mt-8">
-          * Prices may vary. Ask about our seasonal specials and plant-based milk options.
-        </p>
-
-        {/* Second 3D Object: Interactive Bottled Cold Series Showcase */}
-        <BottleShowcase />
-      </div>
-    </section>
+    <div className={className}>
+      <h3 className="text-4xl lg:text-5xl">{category.title}</h3>
+      <p className="mt-2 text-lg text-muted-foreground">{category.subtitle}</p>
+      <ul className="mt-7 border-b border-foreground/15">
+        {category.items.map((item) => (
+          <Item key={item.name} item={item} />
+        ))}
+      </ul>
+    </div>
   );
 };
+
+const Menu: FC = () => (
+  <section id="menu" className="bg-background text-foreground">
+    <div className="container-cafe pt-20 lg:pt-28 pb-20 lg:pb-28">
+      <div className="grid lg:grid-cols-2 gap-x-12 gap-y-5 lg:items-end">
+        <h2 className="section-title">Menu</h2>
+        <p className="text-lg text-muted-foreground max-w-[52ch] leading-relaxed">
+          Dots show espresso strength out of five. Prices may vary. Ask about our seasonal specials
+          and plant-based milk options.
+        </p>
+      </div>
+
+      {/* Hot on one side, iced on the other, the cup turning between them */}
+      <div className="mt-14 lg:mt-16 grid gap-y-16 lg:grid-cols-[1fr_minmax(11rem,17rem)_1fr] lg:gap-x-8 xl:gap-x-12">
+        <Category id="hot-coffee" />
+        <div className="max-lg:hidden">
+          <TurningCup className="sticky top-[22svh]" />
+        </div>
+        <Category id="iced-drinks" />
+      </div>
+
+      <div className="mt-16 lg:mt-24 grid gap-y-8 lg:grid-cols-2 lg:gap-x-16">
+        <img
+          src={pastries}
+          alt="Topped croffles on dark green plates with gold rims"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full max-lg:aspect-[4/3] lg:max-h-[42rem] object-cover rounded-xl"
+        />
+        <Category id="pastries-bites" />
+      </div>
+    </div>
+
+    <div className="grid lg:grid-cols-2 bg-primary text-primary-foreground">
+      <img
+        src={bottles}
+        alt="Three square bottles of Psalm 23:5 Spanish Latte on wooden slats"
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full max-h-[44rem] aspect-[4/3] object-cover"
+      />
+      <div className="flex flex-col justify-center px-5 sm:px-8 lg:px-16 py-16 lg:py-24">
+        <h3 className="text-4xl sm:text-5xl lg:text-6xl leading-[1.04]">Take a bottle home</h3>
+        <ul className="mt-9 max-w-xl">
+          {[
+            ['Joy Spanish Latte', '₱125', 'Espresso shots with vanilla and condensed milk.'],
+            ['Faithfulness Choco Drizzle', '₱120', 'Our signature blend of rich chocolates.'],
+          ].map(([name, price, text]) => (
+            <li
+              key={name}
+              className="grid grid-cols-[1fr_auto] gap-x-6 py-5 border-t border-primary-foreground/25"
+            >
+              <h4 className="text-2xl">{name}</h4>
+              <p className="text-xl font-semibold tabular-nums text-accent-bright">{price}</p>
+              <p className="mt-1 text-primary-foreground/85">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+);
 
 export default Menu;

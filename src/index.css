@@ -4,209 +4,123 @@
 
 @layer base {
   :root {
-    /* Psalm 23:5 Coffee — Luxury Editorial Sanctuary Palette */
-    --background: 38 36% 94%; /* Warm Alabaster Cream #F6F2EA */
-    --foreground: 24 30% 14%; /* Deep Roasted Espresso #2E2017 */
-
-    --card: 40 42% 97%; /* Luminous Alabaster #FAF7F1 */
-    --card-foreground: 24 30% 14%;
-
-    --popover: 40 42% 97%;
-    --popover-foreground: 24 30% 14%;
-
-    --clay-sage: 152 24% 89%; /* Soft Botanical Mist #DAE7E0 */
-    --clay-well: 36 26% 89%; /* Warm Limestone Well #EAE3D7 */
-
-    --sanctuary: 158 46% 16%; /* Deep Botanical Pine #163C2E */
-    --sanctuary-elevated: 158 38% 21%; /* Architectural Pine #214A3B */
-    --sanctuary-foreground: 40 44% 95%; /* Warm Ivory #F8F4EC */
-
-    --primary: 158 46% 20%; /* Botanical Pine #1B4A38 */
-    --primary-foreground: 40 44% 95%;
-
-    --secondary: 152 24% 86%;
-    --secondary-foreground: 158 44% 20%;
-
-    --muted: 36 24% 88%;
-    --muted-foreground: 25 16% 37%;
-
-    --accent: 38 66% 58%; /* Burnished Champagne Gold #D9A44E */
-    --accent-bright: 41 78% 72%; /* Warm Edison Gold #F0CB80 */
-    --accent-foreground: 24 38% 12%; /* Deep Espresso #2B1C12 */
-
+    /* The café after dark: wet pine green, white plaster walls, the logo's brass */
+    --background: 140 14% 95%; /* Garden wall plaster */
+    --foreground: 160 42% 10%;
+    --card: 140 20% 98%;
+    --card-foreground: 160 42% 10%;
+    --popover: 140 20% 98%;
+    --popover-foreground: 160 42% 10%;
+    --sanctuary: 160 46% 8%; /* Night pine */
+    --sanctuary-elevated: 159 38% 13%;
+    --sanctuary-foreground: 60 24% 94%;
+    --primary: 158 46% 18%;
+    --primary-foreground: 60 24% 94%;
+    --secondary: 150 16% 88%;
+    --secondary-foreground: 158 44% 16%;
+    --muted: 145 12% 89%;
+    --muted-foreground: 158 14% 32%;
+    --accent: 40 48% 60%; /* Logo brass */
+    --accent-bright: 43 58% 76%;
+    --accent-foreground: 160 46% 8%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 40 44% 95%;
-
-    --border: 36 24% 82%;
-    --input: 36 24% 82%;
-    --ring: 38 66% 58%;
-
-    --radius: 1.25rem;
+    --destructive-foreground: 60 24% 94%;
+    --border: 150 12% 80%;
+    --input: 150 12% 80%;
+    --ring: 40 48% 50%;
+    --radius: 0.75rem;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
+    scrollbar-color: hsl(var(--accent)) hsl(var(--sanctuary));
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased overflow-x-clip;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(38 52% 88% / 0.45), transparent 70%);
+    @apply bg-sanctuary text-foreground font-body antialiased overflow-x-clip;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading tracking-[-0.02em];
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading font-medium;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
 }
 
 @layer components {
   .container-cafe {
-    @apply max-w-7xl mx-auto px-6 lg:px-10;
+    @apply max-w-[84rem] mx-auto px-5 sm:px-8 lg:px-12;
   }
 
-  .section-padding {
-    @apply py-24 lg:py-32;
+  .section-title {
+    @apply text-[2.75rem] sm:text-6xl lg:text-7xl leading-[1.02];
   }
 
-  .eyebrow-label {
-    @apply font-body text-[11px] font-semibold uppercase tracking-[0.24em];
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 min-h-12 text-base font-semibold;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  .hairline-gold {
-    @apply h-px w-full;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      hsl(38 66% 58% / 0.45) 50%,
-      transparent 100%
-    );
+  .btn:active {
+    transform: scale(0.97);
   }
 
-  .editorial-grain {
-    background-image: radial-gradient(
-      circle at 25% 25%,
-      hsl(41 78% 72% / 0.035) 0%,
-      transparent 55%
-    );
+  .btn-brass {
+    @apply btn bg-accent text-accent-foreground hover:bg-accent-bright;
   }
 
-  /* Refined Architectural Surfaces */
-  .clay-card {
-    @apply rounded-[1.5rem] bg-card/[0.97] border border-foreground/[0.08];
-    box-shadow:
-      0 1px 2px hsl(24 30% 14% / 0.04),
-      0 10px 24px -8px hsl(24 28% 18% / 0.08),
-      0 24px 48px -18px hsl(24 28% 18% / 0.07),
-      inset 0 1px 0 hsl(0 0% 100% / 0.85);
+  .btn-line {
+    @apply btn border border-sanctuary-foreground/40 text-sanctuary-foreground hover:border-sanctuary-foreground hover:bg-sanctuary-foreground/10;
   }
 
-  .clay-card-dark {
-    @apply rounded-[1.5rem] bg-sanctuary-elevated/[0.92] border border-accent-bright/[0.16];
-    box-shadow:
-      0 1px 2px hsl(158 55% 6% / 0.25),
-      0 14px 32px -10px hsl(158 55% 6% / 0.42),
-      0 28px 56px -20px hsl(158 55% 5% / 0.38),
-      inset 0 1px 0 hsl(41 78% 72% / 0.14);
+  .text-link {
+    @apply inline-flex items-center gap-2 min-h-11 font-semibold underline decoration-1 underline-offset-[6px];
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 180ms ease;
   }
 
-  .clay-well {
-    @apply rounded-2xl bg-clay-well/90 border border-foreground/[0.09];
-    box-shadow:
-      inset 0 1px 2px hsl(24 28% 20% / 0.08),
-      0 1px 0 hsl(0 0% 100% / 0.7);
+  .text-link:hover {
+    text-decoration-color: currentColor;
   }
+}
 
-  .clay-photo {
-    @apply rounded-[1.5rem] overflow-hidden border border-foreground/[0.10] ring-1 ring-inset ring-white/20;
-    box-shadow:
-      0 2px 6px hsl(24 30% 14% / 0.06),
-      0 20px 44px -14px hsl(24 30% 14% / 0.22);
+/* Room for descenders (y, p, g), which SplitText's line masks would otherwise crop.
+   Outside @layer because the class is added at runtime and Tailwind would drop it. */
+.split-line-mask {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/* A 90-frame strip of one coffee bean tumbling. Moved, not repainted, so it stays cheap. */
+.bean-roll {
+  width: 9000%;
+  animation: bean-roll 10s steps(90) infinite;
+  will-change: transform;
+}
+[data-live='false'] .bean-roll {
+  animation-play-state: paused;
+}
+@keyframes bean-roll {
+  to {
+    transform: translate3d(-100%, 0, 0);
   }
-
-  .card-hover {
-    @apply transition-[transform,box-shadow,border-color] duration-300 ease-out
-           hover:-translate-y-1 hover:border-accent/40;
-  }
-
-  .card-hover:hover {
-    box-shadow:
-      0 2px 4px hsl(24 30% 14% / 0.05),
-      0 16px 34px -10px hsl(24 28% 18% / 0.12),
-      0 30px 60px -20px hsl(38 50% 30% / 0.10),
-      inset 0 1px 0 hsl(0 0% 100% / 0.92);
-  }
-
-  .card-hover-dark {
-    @apply transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out
-           hover:-translate-y-1 hover:border-accent-bright/40 hover:bg-sanctuary-elevated/85;
-  }
-
-  .btn-primary {
-    @apply relative overflow-hidden bg-primary text-primary-foreground border border-white/15
-           px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
-           transition-[transform,box-shadow,background-color,border-color] duration-300 ease-out
-           hover:-translate-y-0.5 hover:bg-primary/95 hover:border-accent-bright/35 active:translate-y-0 active:scale-[0.98]
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
-           inline-flex items-center justify-center gap-2;
-    box-shadow:
-      0 1px 2px hsl(158 50% 8% / 0.2),
-      0 10px 24px -6px hsl(158 46% 12% / 0.34),
-      inset 0 1px 0 hsl(150 40% 72% / 0.24);
-  }
-
-  .btn-accent {
-    @apply relative overflow-hidden bg-accent text-accent-foreground border border-accent-bright/50
-           px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
-           transition-[transform,box-shadow,background-color,border-color] duration-300 ease-out
-           hover:-translate-y-0.5 hover:bg-accent-bright active:translate-y-0 active:scale-[0.98]
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
-           inline-flex items-center justify-center gap-2;
-    box-shadow:
-      0 1px 2px hsl(34 65% 24% / 0.18),
-      0 12px 28px -6px hsl(36 68% 36% / 0.36),
-      inset 0 1px 0 hsl(44 95% 90% / 0.65);
-  }
-
-  .btn-ghost-dark {
-    @apply relative overflow-hidden bg-sanctuary-elevated/60 backdrop-blur-md text-sanctuary-foreground
-           border border-accent-bright/25
-           px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide
-           transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out
-           hover:-translate-y-0.5 hover:bg-sanctuary-elevated/85 hover:border-accent-bright/55 active:translate-y-0 active:scale-[0.98]
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-sanctuary
-           inline-flex items-center justify-center gap-2;
-    box-shadow:
-      0 1px 2px hsl(158 55% 6% / 0.2),
-      0 10px 24px -8px hsl(158 55% 6% / 0.38),
-      inset 0 1px 0 hsl(41 78% 72% / 0.14);
-  }
-
-  .btn-primary::after,
-  .btn-accent::after,
-  .btn-ghost-dark::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 25%,
-      hsl(44 95% 92% / 0.24) 50%,
-      transparent 75%
-    );
-    transform: translateX(-110%);
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-
-  .btn-primary:hover::after,
-  .btn-accent:hover::after,
-  .btn-ghost-dark:hover::after {
-    transform: translateX(110%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bean-roll {
+    animation: none;
   }
 }
